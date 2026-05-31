@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQAC Department Improvement Report – VVCE 2024-25</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f7f6f2;--surface:#ffffff;--surface2:#f0ede6;--border:#e0ddd4;
+  --text:#1a1917;--muted:#6b6860;--accent:#b5451b;--accent-light:#fdf0eb;
+  --green:#1a6b3c;--green-bg:#eaf5ef;--yellow:#7a5c00;--yellow-bg:#fdf6e0;
+  --red:#b5451b;--red-bg:#fdf0eb;--blue:#1a4a7a;--blue-bg:#eaf1fb;
+  --font-head:'Playfair Display',serif;--font-body:'Source Sans 3',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.6;}
+
+/* COVER */
+.cover{background:#ffffff; color:#1a1917; border-bottom:3px solid var(--accent); padding:15px 32px; display:flex; align-items:center; justify-content:between; gap:20px; position:relative;}
+.cover-logo-left {height:60px; max-width:120px; object-fit:contain;}
+.cover-logo-right {height:60px; max-width:120px; object-fit:contain;}
+.cover-text-center {flex-grow:1; text-align:center;}
+.cover-text-center h1{font-family:var(--font-head); font-size:1.6rem; font-weight:600; color:#1a4a7a; margin-bottom:2px; line-height:1.2;}
+.cover-text-center p{font-family:var(--font-body); font-size:1.05rem; font-weight:500; color:var(--accent); margin:0;}
+.cover-meta {display:none;}
+
+/* NAV */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 32px;display:flex;gap:0;overflow-x:auto;position:sticky;top:0;z-index:50;}
+.nav-btn{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--font-body);font-size:12px;font-weight:500;padding:14px 16px;cursor:pointer;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase;transition:all .15s;}
+.nav-btn:hover{color:var(--text);}
+.nav-btn.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* MAIN */
+.main{max-width:1200px;margin:0 auto;padding:32px 32px;}
+.section{display:none;}.section.active{display:block;}
+
+/* DEPT SELECTOR */
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:32px;}
+.dept-btn{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;cursor:pointer;text-align:left;font-family:var(--font-body);transition:all .15s;position:relative;}
+.dept-btn:hover{border-color:var(--accent);transform:translateY(-1px);}
+.dept-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.dept-btn .abbr{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;}
+.dept-btn.active .abbr{color:rgba(255,255,255,.7);}
+.dept-btn .name{font-size:12px;font-weight:500;line-height:1.3;}
+.dept-btn .score{position:absolute;top:10px;right:12px;font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;}
+.dept-btn .score.ex{background:var(--green-bg);color:var(--green);}
+.dept-btn .score.gd{background:var(--blue-bg);color:var(--blue);}
+.dept-btn .score.av{background:var(--yellow-bg);color:var(--yellow);}
+.dept-btn .score.pr{background:var(--red-bg);color:var(--red);}
+.dept-btn.active .score{background:rgba(255,255,255,.2);color:#fff;}
+
+/* DEPT REPORT PAGE */
+.dept-report{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:0;overflow:hidden;margin-bottom:24px;}
+.dept-header{background:var(--text);color:#f7f6f2;padding:24px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+.dept-header h2{font-family:var(--font-head);font-size:1.5rem;}
+.dept-header .tag{font-size:11px;letter-spacing:.06em;background:rgba(181,69,27,.5);color:#f7c9b0;padding:3px 10px;border-radius:4px;text-transform:uppercase;}
+.score-pills{display:flex;gap:10px;flex-wrap:wrap;}
+.score-pill{text-align:center;background:rgba(255,255,255,.08);border-radius:8px;padding:10px 14px;min-width:80px;}
+.score-pill .pv{font-family:var(--font-head);font-size:1.3rem;}
+.score-pill .pv.ex{color:#6edba0;}
+.score-pill .pv.gd{color:#7ab8f5;}
+.score-pill .pv.av{color:#f0c060;}
+.score-pill .pv.pr{color:#f08070;}
+.score-pill .pl{font-size:10px;letter-spacing:.04em;color:rgba(247,246,242,.45);text-transform:uppercase;}
+
+/* CRITERIA SECTION */
+.criteria-section{padding:20px 28px;border-bottom:1px solid var(--border);}
+.criteria-section:last-child{border-bottom:none;}
+.cs-header{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.cs-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.cs-title{font-weight:600;font-size:.88rem;}
+.cs-pct{font-size:.82rem;font-weight:600;margin-left:auto;padding:3px 10px;border-radius:20px;}
+
+/* FIELDS */
+.fields-grid{display:grid;gap:6px;margin-bottom:16px;}
+.field-row{display:grid;grid-template-columns:1fr 70px 80px;gap:8px;align-items:center;padding:8px 12px;border-radius:6px;border:1px solid transparent;}
+.field-row.excellent{background:var(--green-bg);border-color:rgba(26,107,60,.12);}
+.field-row.good{background:var(--blue-bg);border-color:rgba(26,74,122,.12);}
+.field-row.average{background:var(--yellow-bg);border-color:rgba(122,92,0,.12);}
+.field-row.poor{background:var(--red-bg);border-color:rgba(181,69,27,.15);}
+.field-row.na{background:var(--surface2);border-color:var(--border);}
+.field-name{font-size:.8rem;line-height:1.3;}
+.field-score{font-size:.82rem;font-weight:600;text-align:right;}
+.field-score.excellent{color:var(--green);}
+.field-score.good{color:var(--blue);}
+.field-score.average{color:var(--yellow);}
+.field-score.poor{color:var(--red);}
+.field-score.na{color:var(--muted);}
+.field-bar-wrap{height:4px;background:rgba(0,0,0,.08);border-radius:2px;overflow:hidden;}
+.field-bar{height:100%;border-radius:2px;transition:width .4s;}
+
+/* IMPROVEMENT BOX */
+.improve-box{background:var(--red-bg);border:1px solid rgba(181,69,27,.2);border-radius:8px;padding:14px 16px;margin-top:12px;}
+.improve-box h4{font-size:.8rem;font-weight:600;color:var(--red);margin-bottom:8px;letter-spacing:.03em;text-transform:uppercase;}
+.improve-item{font-size:.79rem;color:#7a2e10;line-height:1.5;padding:5px 0;border-bottom:1px solid rgba(181,69,27,.1);display:flex;gap:8px;}
+.improve-item:last-child{border-bottom:none;}
+.improve-item::before{content:'→';color:var(--accent);font-weight:600;flex-shrink:0;margin-top:1px;}
+
+.excellent-box{background:var(--green-bg);border:1px solid rgba(26,107,60,.15);border-radius:8px;padding:14px 16px;margin-top:12px;}
+.excellent-box h4{font-size:.8rem;font-weight:600;color:var(--green);margin-bottom:8px;text-transform:uppercase;letter-spacing:.03em;}
+.excellent-item{font-size:.79rem;color:#0f4024;line-height:1.5;padding:4px 0;display:flex;gap:8px;}
+.excellent-item::before{content:'✓';color:var(--green);font-weight:600;flex-shrink:0;}
+
+/* CHARTS SECTION */
+.charts-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;}
+@media(max-width:700px){.charts-row{grid-template-columns:1fr;}}
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;}
+.chart-title{font-size:.82rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:16px;}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:20px;font-size:.75rem;color:var(--muted);}
+.legend-item{display:flex;align-items:center;gap:5px;}
+.legend-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+
+/* SUMMARY TABLE */
+.summary-table{width:100%;border-collapse:collapse;font-size:.8rem;margin-bottom:24px;}
+.summary-table th{background:var(--surface2);padding:10px 12px;text-align:left;font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--border);}
+.summary-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;}
+.summary-table tr:hover td{background:var(--surface2);}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.7rem;font-weight:600;}
+.badge.ex{background:var(--green-bg);color:var(--green);}
+.badge.gd{background:var(--blue-bg);color:var(--blue);}
+.badge.av{background:var(--yellow-bg);color:var(--yellow);}
+.badge.pr{background:var(--red-bg);color:var(--red);}
+
+/* PRINT */
+@media print{.nav,.dept-grid{display:none;}.section{display:block!important;}.dept-report{break-inside:avoid;page-break-after:always;}}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <img src="logo/vvce.png" alt="VVCE Logo" class="cover-logo-left" onerror="this.style.display='none'">
+  <div class="cover-text-center">
+    <h1>Vidyavardhaka College of Engineering</h1>
+    <p>Internal Quality Assurance Cell (IQAC)</p>
+	<p>QAR Report - Academic Year 2024-25</p>
+  </div>
+  <img src="logo/iqac.jpg" alt="IQAC Logo" class="cover-logo-right" onerror="this.style.display='none'">
+</div>
+
+
+<div class="nav">
+  <button class="nav-btn active" onclick="showSection('overview',this)">Overview</button>
+  <button class="nav-btn" onclick="showSection('deptwise',this)">Dept-wise Report</button>
+  <button class="nav-btn" onclick="showSection('criteria',this)">Criteria Analysis</button>
+  <button class="nav-btn" onclick="showSection('actions',this)">Action Plan</button>
+  <a class="nav-btn" href="iqac_analytics.html" style="text-decoration: none; display: inline-block;">Analytics</a>
+  <a class="nav-btn" href="ranking.html" style="text-decoration: none; display: inline-block;">Ranking</a>
+</div>
+
+<div class="main">
+
+<div id="section-overview" class="section active">
+  <div class="legend" style="margin-top:0">
+    <div class="legend-item"><div class="legend-dot" style="background:#1a6b3c"></div>Excellent ≥85%</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#1a4a7a"></div>Good 70–84%</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#7a5c00"></div>Average 50–69%</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#b5451b"></div>Needs Improvement &lt;50%</div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <div class="chart-title">Overall score by department (%)</div>
+      <div style="position:relative;height:300px;"><canvas id="ch-overall" role="img" aria-label="Overall scores by department"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Criteria IV – Research scores (weakest criteria)</div>
+      <div style="position:relative;height:300px;"><canvas id="ch-c4" role="img" aria-label="Criteria IV scores by department"></canvas></div>
+    </div>
+  </div>
+
+  <div class="chart-card" style="margin-bottom:24px;">
+    <div class="chart-title">Criteria-wise score comparison – all departments (%)</div>
+    <div style="position:relative;height:340px;"><canvas id="ch-radar" role="img" aria-label="Radar chart of all criteria scores"></canvas></div>
+  </div>
+
+  <h3 style="font-family:var(--font-head);font-size:1.1rem;margin-bottom:14px;">Department summary</h3>
+  <table class="summary-table" id="summary-tbl"></table>
+</div>
+
+<div id="section-deptwise" class="section">
+  <p style="color:var(--muted);font-size:.82rem;margin-bottom:16px;">Select a department to view its one-page improvement report.</p>
+  <div class="dept-grid" id="dept-selector"></div>
+  <div id="dept-report-container"></div>
+</div>
+
+<div id="section-criteria" class="section">
+  <div id="criteria-content"></div>
+</div>
+
+<div id="section-actions" class="section">
+  <div id="actions-content"></div>
+</div>
+
+</div><script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ══════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════
+const DEPTS = [
+  'Artificial Intelligence and Machine Learning (AIML)',
+  'Civil Engineering (CE)',
+  'Computer Science and Engineering (CSE)',
+  'Department of Chemistry',
+  'Department of Mathematics',
+  'Department of Physics',
+  'Electrical and Electronics Engineering (EEE)',
+  'Electronics and Communication Engineering (ECE)',
+  'Information Science and Engineering (ISE)',
+  'Master of Business Administration (MBA)',
+  'Mechanical Engineering (ME)',
+];
+const SHORT = {
+  'Artificial Intelligence and Machine Learning (AIML)':'AIML',
+  'Civil Engineering (CE)':'CE',
+  'Computer Science and Engineering (CSE)':'CSE',
+  'Department of Chemistry':'Chem',
+  'Department of Mathematics':'Maths',
+  'Department of Physics':'Physics',
+  'Electrical and Electronics Engineering (EEE)':'EEE',
+  'Electronics and Communication Engineering (ECE)':'ECE',
+  'Information Science and Engineering (ISE)':'ISE',
+  'Master of Business Administration (MBA)':'MBA',
+  'Mechanical Engineering (ME)':'ME',
+};
+
+const C1_LABELS=['Vision & Mission','PEOs mapping with Mission','Process: defining Vision/Mission/PEOs','Program Outcomes (POs)','Program Specific Outcomes (PSOs)','Course Syllabus with Objectives & Outcomes','CO mapping with POs & PSOs (incl. 1st yr)','Course Attainment (CIE & SEE) 2024-25','PO & PSO Attainment (Direct, Indirect & Final)','Indirect assessment formats & analysis','Assessment of POs & PSOs – Continuous Improvement','Content beyond syllabus – delivery details','Vision, Mission, PEOs, POs, COs published','About the Department (Website updated)'];
+const C1_MAX=[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5];
+const C2_LABELS=['Process for designing curriculum','Structure of the Curriculum','Components of the curriculum','Curriculum relevance (local/national)','Syllabus revision % (C1)','Courses: employability/entrepreneurship/skill (C2)','New courses introduced (C3)','CBCS implementation (C4)','Value-added courses for life skills','Students enrolled in value-added courses (C5)','Students: field projects/internships (C6)','Student Projects – Process, Allotment, Evaluation','Processes to improve Teaching & Learning','Advanced and Slow learner identification','ICT enabled tools used by teachers','Teachers completing online courses (C7)','Students completing online courses (C8)'];
+const C2_MAX=[5,5,5,5,5,5,5,5,5,5,10,10,5,10,5,5,5];
+const C3_LABELS=['Dept Area Details','Dept Building Details','Approved Dept Budget','Approved Lab Budget','Dept Level Committees','Time Table','Mentoring Details','Dept Meeting Minutes','SPA Meeting Minutes','CAM Proceedings & Action Reports','Dept Association Fund','Dept Library Details','Movement Register','Stock Ledger','Consumables Ledger','Barcode on Equipment','Stock Verification Reports (3 yrs)','Action on previous Stock Verification','Workshops for Students','FDPs conducted by Dept','Industry Visits','Invited Lectures','Student feedback on industry interaction','Dept activities in Newspapers (A1)','Intl/Natl/State Conferences held','International Collaborations','Alumni Details','Av. Results % – All Semesters (A2)','Av. Feedback % – All Sem (A3)','No. of Ranks obtained','Well-equipped laboratories','Project laboratory utilization','First Aid Box maintenance','Fire Extinguishers maintenance','Industry-supported laboratories'];
+const C3_MAX=[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,5,5,5,5,5,5,5];
+const C4_LABELS=['Teachers as research guides (R1)','Ph.Ds registered per teacher (R2)','Research papers per teacher in Journals (R3)','Books & chapters in edited volumes (R4)','Avg Citation index (R5)','h-index of Institution (R6)','Teachers awarded natl/intl fellowship (R7)','Teachers having research projects (R8)','Research projects – govt/non-govt funded','Revenue: consultancy & corporate training','Collaborative activities per year (R9)','Functional MOUs','Proposals sent to funding agencies','Patents applied/sanctioned'];
+const C4_MAX=[5,5,5,5,10,10,5,5,10,10,5,5,10,10];
+const C5_LABELS=['Student Details','Students admission details','Enrolment Ratio (S1)','Students graduated without backlogs','Students graduated in stipulated period','Success Rate in stipulated period','Academic Performance – 1st Year (S4)','Academic Performance – 2nd Year (S5)','Placement, Higher Studies & Entrepreneurship (S6)','Student progression to higher education (S7)','Professional Activities (Societies, Publications)','Inter-institute events (Papers/Awards)','Students qualifying state/national exams (S10)','Awards/medals in Sports/Cultural','Scholarship Details','AICTE Activity Points'];
+const C5_MAX=[5,5,10,5,5,10,5,5,10,5,10,10,5,2.5,2.5,5];
+const C6_LABELS=['Faculty Information','Student-Faculty Ratio (F1)','First Year Student-Faculty Ratio (F2)','Faculty Cadre Proportion (F3)','Faculty Qualification (F4)','Qualification – 1st Year Common Courses (F5)','Faculty Retention','Innovations by Faculty in T&L','Faculty in FDP/training/STTPs','Avg % teachers in online/face-to-face FDPs','Visiting/Adjunct/Emeritus Faculty','Technical & Non-Teaching Staff Details','Distribution of Teaching Load','Workload & Committees Membership'];
+const C6_MAX=[5,10,10,10,10,10,5,5,10,10,2.5,5,5,2.5];
+
+const DB = {
+  C1:{
+    'Artificial Intelligence and Machine Learning (AIML)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+    'Civil Engineering (CE)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+    'Computer Science and Engineering (CSE)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+    'Department of Chemistry':[2.5,'NA','NA','NA','NA',2.5,0,0,'NA','NA','NA',0,2.5,2.5],
+    'Department of Mathematics':[2.5,'NA',2.5,2.5,'NA',2.5,0,0,'NA','NA','NA',0,2.5,2.5],
+    'Department of Physics':[2.5,'NA',2.5,2.5,'NA',2.5,'NA',5,'NA','NA','NA',5,2.5,2.5],
+    'Electrical and Electronics Engineering (EEE)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+    'Electronics and Communication Engineering (ECE)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+    'Information Science and Engineering (ISE)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+    'Master of Business Administration (MBA)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+    'Mechanical Engineering (ME)':[2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  },
+  C2:{
+    'Artificial Intelligence and Machine Learning (AIML)':[5,5,5,5,1,.34,.20,5,5,5,10,10,5,10,5,5,5],
+    'Civil Engineering (CE)':[5,5,5,5,4.25,4.6,3.9,5,5,5,10,10,5,10,5,5,5],
+    'Computer Science and Engineering (CSE)':[5,5,5,5,.65,.197,2.85,5,5,5,10,10,5,10,5,5,5],
+    'Department of Chemistry':[3,0,0,0,.2,'NA',.20,'NA','NA','NA','NA','NA',0,0,0,0,0],
+    'Department of Mathematics':[0,0,0,0,.6,'NA',.2,'NA','NA','NA','NA','NA',0,0,5,5,'NA'],
+    'Department of Physics':['NA',0,0,0,5,'NA','NA',1,'NA','NA','NA','NA',5,10,5,5,5],
+    'Electrical and Electronics Engineering (EEE)':[5,5,5,5,1.45,1.6,1.9,5,1.1,2.8,10,10,5,10,5,5,5],
+    'Electronics and Communication Engineering (ECE)':[5,5,5,5,1,.75,1,5,5,5,10,10,5,10,5,5,5],
+    'Information Science and Engineering (ISE)':[5,5,5,5,.5145,2.3,.73,5,5,3.4,9.75,10,5,10,5,5,5],
+    'Master of Business Administration (MBA)':[5,5,5,5,2,.67,1,5,5,5,10,10,5,10,5,4.33,5],
+    'Mechanical Engineering (ME)':[5,5,5,5,1,4.16,2.6,5,5,5,10,10,5,10,5,5,5],
+  },
+  C3:{
+    'Artificial Intelligence and Machine Learning (AIML)':[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,2.5,5,5,5,5,0,5,5,9.19,4.15,5,5,5,5,5,5],
+    'Civil Engineering (CE)':[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6.41,4.05,5,5,5,5,5,5],
+    'Computer Science and Engineering (CSE)':[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,9.25,4.05,5,5,5,5,5,5],
+    'Department of Chemistry':[10,5,10,10,5,5,10,5,'NA','NA','NA','NA',5,5,5,5,5,5,2.5,0,'NA',5,'NA',5,0,5,'NA',9.19,4.25,'NA',5,'NA',5,5,'NA'],
+    'Department of Mathematics':[10,5,10,'NA',5,5,10,5,'NA','NA','NA',5,5,5,'NA','NA',5,5,4,2.5,'NA',5,'NA',5,0,5,'NA',9.29,4.3,'NA','NA','NA',5,5,'NA'],
+    'Department of Physics':[10,5,10,10,5,5,10,5,'NA','NA','NA',5,5,5,5,5,5,5,0,0,'NA',5,'NA',0,0,5,'NA',9.79,4.39,'NA',5,'NA',5,5,'NA'],
+    'Electrical and Electronics Engineering (EEE)':[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8.7,4.1,5,5,5,5,5,5],
+    'Electronics and Communication Engineering (ECE)':[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,3,5,3,5,5,5,5,8.92,4.05,5,5,5,5,5,5],
+    'Information Science and Engineering (ISE)':[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8.91,4.15,5,5,5,5,5,5],
+    'Master of Business Administration (MBA)':[10,5,10,'NA',5,5,5,5,5,5,5,'NA',5,5,0,5,5,5,2,2,2,2,'NA',5,5,5,2,7.16,4.5,5,5,'NA',5,5,'NA'],
+    'Mechanical Engineering (ME)':[10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,1,5,2,5,5,5,5,6.89,4.2,5,5,5,5,5,5],
+  },
+  C4:{
+    'Artificial Intelligence and Machine Learning (AIML)':[0.28,0,0.83,3.6,10,10,0.28,0,0,0,5,5,10,8],
+    'Civil Engineering (CE)':[1.67,5,5,5,10,10,0.67,1.67,0,10,5,5,10,10],
+    'Computer Science and Engineering (CSE)':[0.71,5,3.93,3.57,10,10,0.35,0.35,0,10,4.9,5,10,10],
+    'Department of Chemistry':[3.57,5,5,2.85,10,10,0,0,0,0,3.57,0,10,8],
+    'Department of Mathematics':[1.19,1.432,4.04,0,10,10,0,0,0,0,0,0,0,0],
+    'Department of Physics':[3.55,3,5,5,10,10,0,1.43,0,0,5,0,10,8],
+    'Electrical and Electronics Engineering (EEE)':[1.65,5,5,5,10,10,1.33,0.33,0,0,5,5,10,8],
+    'Electronics and Communication Engineering (ECE)':[2.16,5,5,1.08,10,10,0,0.13,4,0,1.30,5,10,8],
+    'Information Science and Engineering (ISE)':[1,4,1,3,10,10,0.4,0.8,0,0,5,5,10,8],
+    'Master of Business Administration (MBA)':[1.05,2.5,2.37,5,10,10,0.26,0.79,0,0,5,5,0,2],
+    'Mechanical Engineering (ME)':[2.63,1,4.34,2.37,10,10,0.26,0.79,10,10,5,5,10,10],
+  },
+  C5:{
+    'Artificial Intelligence and Machine Learning (AIML)':[5,5,10,5,5,9.9,3.96,3.7,4.34,0.08,10,7.3,0.08,2.5,2.5,5],
+    'Civil Engineering (CE)':[5,5,10,5,5,4.7,2.66,2.785,7.9,0.095,10,6.66,0.33,2.5,2.5,5],
+    'Computer Science and Engineering (CSE)':[5,5,10,5,5,7.79,3.975,3.855,6.61,0.1225,10,5.59,0.08,2.5,2.5,5],
+    'Department of Chemistry':null,'Department of Mathematics':null,'Department of Physics':null,
+    'Electrical and Electronics Engineering (EEE)':[5,5,9.83,5,5,6.8,3.32,3.42,7.54,0.08,10,4.685,0.08,2.5,2.5,5],
+    'Electronics and Communication Engineering (ECE)':[5,5,10,5,5,7.33,3.825,3.86,4.28,0.0051,10,8.27,0.055,2.5,2.5,5],
+    'Information Science and Engineering (ISE)':[5,5,9.95,5,5,7.75,4.02,3.975,4.4,0,10,4.75,0,2.5,2.5,5],
+    'Master of Business Administration (MBA)':[5,5,9.843,'NA','NA',9.58,2.25,3.57,2.3,'NA',5,6,'NA',1.5,2.5,5],
+    'Mechanical Engineering (ME)':[5,5,9.86,5,5,4.035,2.81,3.296,8.9,0,10,5.65,0.098,2.5,2.5,5],
+  },
+  C6:{
+    'Artificial Intelligence and Machine Learning (AIML)':[5,'NA',10,10,10,'NA',4,5,10,10,'NA',5,5,2.5],
+    'Civil Engineering (CE)':[5,10,10,10,10,10,5,5,10,10,'NA',5,5,2.5],
+    'Computer Science and Engineering (CSE)':[5,10,10,10,10,10,4,5,7,6.19,'NA',5,5,2.5],
+    'Department of Chemistry':[5,'NA','NA',10,10,10,5,'',8.5,8.5,'NA',5,5,2.5],
+    'Department of Mathematics':[5,'NA','NA',10,10,10,5,5,5,5,'NA',0,5,2.5],
+    'Department of Physics':[5,'NA','NA',10,10,10,5,5,10,10,'NA',5,5,2.5],
+    'Electrical and Electronics Engineering (EEE)':[5,10,'NA',10,10,10,5,5,10,10,'2.5',5,5,2.5],
+    'Electronics and Communication Engineering (ECE)':[5,10,10,10,10,10,5,5,7,5.1,2.5,5,5,2.5],
+    'Information Science and Engineering (ISE)':[5,10,10,10,10,10,5,5,6,5.1,'NA',5,5,2.5],
+    'Master of Business Administration (MBA)':[5,10,10,10,10,10,5,5,5,4.7,2.5,5,5,2.5],
+    'Mechanical Engineering (ME)':[5,10,10,10,10,10,5,5,7,6.3,'NA',5,5,2.5],
+  },
+};
+
+const TOTALS = {
+  C1:{
+    'Artificial Intelligence and Machine Learning (AIML)':{a:50,m:50},'Civil Engineering (CE)':{a:50,m:50},'Computer Science and Engineering (CSE)':{a:50,m:50},
+    'Department of Chemistry':{a:10,m:25},'Department of Mathematics':{a:15,m:30},'Department of Physics':{a:25,m:25},
+    'Electrical and Electronics Engineering (EEE)':{a:50,m:50},'Electronics and Communication Engineering (ECE)':{a:50,m:50},'Information Science and Engineering (ISE)':{a:50,m:50},
+    'Master of Business Administration (MBA)':{a:50,m:50},'Mechanical Engineering (ME)':{a:50,m:50},
+  },
+  C2:{
+    'Artificial Intelligence and Machine Learning (AIML)':{a:86.54,m:100},'Civil Engineering (CE)':{a:97.75,m:100},'Computer Science and Engineering (CSE)':{a:88.70,m:100},
+    'Department of Chemistry':{a:3.40,m:60},'Department of Mathematics':{a:10.80,m:55},'Department of Physics':{a:36.00,m:55},
+    'Electrical and Electronics Engineering (EEE)':{a:83.85,m:100},'Electronics and Communication Engineering (ECE)':{a:87.75,m:100},'Information Science and Engineering (ISE)':{a:86.69,m:100},
+    'Master of Business Administration (MBA)':{a:88.00,m:100},'Mechanical Engineering (ME)':{a:92.76,m:100},
+  },
+  C3:{
+    'Artificial Intelligence and Machine Learning (AIML)':{a:190.84,m:200},'Civil Engineering (CE)':{a:195.46,m:200},'Computer Science and Engineering (CSE)':{a:198.30,m:200},
+    'Department of Chemistry':{a:135.94,m:150},'Department of Mathematics':{a:120.09,m:130},'Department of Physics':{a:134.18,m:155},
+    'Electrical and Electronics Engineering (EEE)':{a:197.80,m:200},'Electronics and Communication Engineering (ECE)':{a:193.97,m:200},'Information Science and Engineering (ISE)':{a:198.06,m:200},
+    'Master of Business Administration (MBA)':{a:141.66,m:170},'Mechanical Engineering (ME)':{a:189.09,m:200},
+  },
+  C4:{
+    'Artificial Intelligence and Machine Learning (AIML)':{a:52.99,m:100},'Civil Engineering (CE)':{a:79.01,m:100},'Computer Science and Engineering (CSE)':{a:73.81,m:100},
+    'Department of Chemistry':{a:57.99,m:100},'Department of Mathematics':{a:26.66,m:100},'Department of Physics':{a:60.98,m:100},
+    'Electrical and Electronics Engineering (EEE)':{a:66.31,m:100},'Electronics and Communication Engineering (ECE)':{a:61.67,m:100},'Information Science and Engineering (ISE)':{a:58.20,m:100},
+    'Master of Business Administration (MBA)':{a:49.97,m:100},'Mechanical Engineering (ME)':{a:81.39,m:100},
+  },
+  C5:{
+    'Artificial Intelligence and Machine Learning (AIML)':{a:79.36,m:100},'Civil Engineering (CE)':{a:75.13,m:100},'Computer Science and Engineering (CSE)':{a:78.02,m:100},
+    'Department of Chemistry':{a:0,m:0},'Department of Mathematics':{a:0,m:0},'Department of Physics':{a:0,m:0},
+    'Electrical and Electronics Engineering (EEE)':{a:75.75,m:100},'Electronics and Communication Engineering (ECE)':{a:77.63,m:100},'Information Science and Engineering (ISE)':{a:74.84,m:100},
+    'Master of Business Administration (MBA)':{a:57.54,m:80},'Mechanical Engineering (ME)':{a:74.65,m:100},
+  },
+  C6:{
+    'Artificial Intelligence and Machine Learning (AIML)':{a:76.50,m:77.50},'Civil Engineering (CE)':{a:97.50,m:97.50},'Computer Science and Engineering (CSE)':{a:89.69,m:97.50},
+    'Department of Chemistry':{a:69.50,m:77.50},'Department of Mathematics':{a:62.50,m:77.50},'Department of Physics':{a:77.50,m:77.50},
+    'Electrical and Electronics Engineering (EEE)':{a:89.50,m:90},'Electronics and Communication Engineering (ECE)':{a:92.10,m:100},'Information Science and Engineering (ISE)':{a:88.60,m:97.50},
+    'Master of Business Administration (MBA)':{a:89.70,m:100},'Mechanical Engineering (ME)':{a:90.80,m:97.50},
+  },
+};
+
+const CRITERIA_NAMES=['Criteria I: Vision, Mission & PEOs','Criteria II: Curriculum & Teaching','Criteria III: Admin & Facilities','Criteria IV: Research','Criteria V: Student Performance','Criteria VI: Faculty'];
+const CRITERIA_KEYS=['C1','C2','C3','C4','C5','C6'];
+const ALL_LABELS=[C1_LABELS,C2_LABELS,C3_LABELS,C4_LABELS,C5_LABELS,C6_LABELS];
+const ALL_MAX=[C1_MAX,C2_MAX,C3_MAX,C4_MAX,C5_MAX,C6_MAX];
+
+// Improvement measures library
+const MEASURES = {
+  C2:{
+    4:['Conduct regular syllabus revision meetings with Board of Studies','Track curriculum gaps annually against industry skill requirements','Document percentage of courses revised with evidence in files'],
+    5:['Map all existing courses against NSQF employability skill outcomes','Introduce project-based and skill-lab modules in elective courses','Tie up with NASSCOM/AICTE NEAT for skill-enhancement content'],
+    6:['Conduct industry-need assessment survey before adding new elective courses','Propose at least one new elective course every academic year','Document Board of Studies approval for new courses introduced'],
+  },
+  C4:{
+    0:['Motivate faculty to apply for PhD supervision recognition at VTU','Maintain updated list of faculty with PhD guide eligibility'],
+    1:['Encourage faculty to register PhD scholars at VTU/research universities','Create a departmental PhD mentoring committee','Track year-wise PhD registration and completion targets'],
+    2:['Set targets: minimum 1 Scopus/WoS paper per faculty per year','Establish departmental journal club for paper reading and writing workshops','Provide seed funding for conference registrations and publication fees'],
+    7:['Identify and apply for DST-SERB, AICTE-RPS, VGST funding schemes','Assign a research project coordinator per department','Hold proposal writing workshops; submit at least 2 proposals/year'],
+    8:['Apply for funded projects through SERB, DST, AICTE, Karnataka govt schemes','Document all applications and track status','Collaborate with CSIR/ISRO/DRDO labs for joint proposals'],
+    9:['Offer departmental consultancy through VVCE\'s industry interface cell','Identify 2-3 companies for corporate training programs per year','Document MoU-backed training programmes with revenue details'],
+  },
+  C5:{
+    6:['Conduct bridge courses for 1st year students at semester start','Identify slow learners by Week 4 and assign peer mentors','Increase tutorial sessions and practice problem sets'],
+    7:['Analyze 2nd year CIE patterns; identify struggling students early','Run remedial sessions for students with <40% in CIE tests','Coordinate with class teachers for weekly progress reporting'],
+    8:['Strengthen industry linkage: invite HR managers for mock placement drives','Maintain updated alumni data for referrals and industry connections','Host annual placement preparation bootcamp (aptitude, coding, soft skills)'],
+    9:['Publicize PG entrance coaching (GATE, CAT, GRE) within department','Invite alumni who pursued higher studies as guest speakers','Track student applications and maintain progression records'],
+    12:['Register more students for GATE, NET, GRE and competitive exams','Host departmental quiz competitions tied to competitive exam syllabi','Maintain student exam registration data and results'],
+  },
+  C6:{
+    6:['Conduct exit interviews and document retention challenges','Offer research seed funding and study leave to retain quality faculty','Fast-track promotions for outstanding performers'],
+    9:['Increase online FDP participation through SWAYAM, NPTEL platforms','Track and document all FDP certificates centrally','Set target: 100% faculty completing minimum 1 FDP per year'],
+  },
+  C3:{
+    19:['Plan and host at least one FDP per semester with external experts','Document invitee details, attendance, and feedback for all FDPs','Apply for AICTE-funded FDPs to reduce departmental cost'],
+    24:['Host one departmental symposium or national conference annually','Apply for funding from DST/VGST to host conferences','Collaborate with IEEE/ACM student chapters for organizing events'],
+    20:['Schedule industry visit for every batch each semester','Document pre-visit objectives, post-visit reports and student feedback','Establish MoUs with companies that allow regular industrial visits'],
+    27:['Monitor result trends semester-wise and identify high-attrition courses','Conduct extra classes and model exam practice before SEE','Hold regular SPA meetings and implement action plans promptly'],
+  },
+};
+
+// ══════════════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════════════
+function pct(v,m){
+  if(v==='NA'||v==='na'||v===''||v===null||v===undefined||m===0)return null;
+  return parseFloat(v)/parseFloat(m)*100;
+}
+function cls(p){
+  if(p===null)return'na';
+  if(p>=85)return'excellent';
+  if(p>=70)return'good';
+  if(p>=50)return'average';
+  return'poor';
+}
+function ring(p){
+  if(p===null)return'gd';
+  if(p>=85)return'ex';
+  if(p>=70)return'gd';
+  if(p>=50)return'av';
+  return'pr';
+}
+function getCriteriaScore(dept,key){
+  const t=TOTALS[key][dept];
+  if(!t||t.m===0)return null;
+  return Math.round(t.a/t.m*100);
+}
+function getOverallScore(dept){
+  let ta=0,tm=0;
+  CRITERIA_KEYS.forEach(k=>{const t=TOTALS[k][dept];if(t&&t.m>0){ta+=t.a;tm+=t.m;}});
+  return tm>0?Math.round(ta/tm*100):null;
+}
+
+// ══════════════════════════════════════════════════════
+// OVERVIEW CHARTS
+// ══════════════════════════════════════════════════════
+function colorFor(p){
+  if(p===null)return'#ccc';
+  if(p>=85)return'#1a6b3c';
+  if(p>=70)return'#1a4a7a';
+  if(p>=50)return'#7a5c00';
+  return'#b5451b';
+}
+
+function initOverviewCharts(){
+  const labels=DEPTS.map(d=>SHORT[d]);
+  const overall=DEPTS.map(d=>getOverallScore(d));
+  const c4=DEPTS.map(d=>getCriteriaScore(d,'C4'));
+
+  new Chart(document.getElementById('ch-overall'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'Overall %',data:overall,backgroundColor:overall.map(colorFor),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}
+  });
+  new Chart(document.getElementById('ch-c4'),{
+    type:'bar',
+    data:{labels,datasets:[{label:'C-IV %',data:c4,backgroundColor:c4.map(colorFor),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,grid:{color:'rgba(0,0,0,.06)'},ticks:{callback:v=>v+'%'}},x:{grid:{display:false}}}}
+  });
+
+  // Radar: all criteria per dept (show top 6 depts for clarity)
+  const showDepts=['CSE','CE','AIML','EEE','ME','MBA'];
+  const showFull=DEPTS.filter(d=>showDepts.includes(SHORT[d]));
+  const colors=['#b5451b','#1a6b3c','#1a4a7a','#7a5c00','#6b1a6b','#1a6b6b'];
+  new Chart(document.getElementById('ch-radar'),{
+    type:'radar',
+    data:{
+      labels:['C-I','C-II','C-III','C-IV','C-V','C-VI'],
+      datasets:showFull.map((d,i)=>({
+        label:SHORT[d],
+        data:CRITERIA_KEYS.map(k=>getCriteriaScore(d,k)??0),
+        borderColor:colors[i],backgroundColor:colors[i]+'22',borderWidth:2,pointRadius:3,
+      }))
+    },
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}}},scales:{r:{min:0,max:100,ticks:{stepSize:20,font:{size:9}}}}}
+  });
+
+  // Summary table
+  let rows='<thead><tr><th>Department</th><th>C-I</th><th>C-II</th><th>C-III</th><th>C-IV</th><th>C-V</th><th>C-VI</th><th>Overall</th><th>Priority</th></tr></thead><tbody>';
+  DEPTS.forEach(d=>{
+    const scores=CRITERIA_KEYS.map(k=>getCriteriaScore(d,k));
+    const ov=getOverallScore(d);
+    const worst=scores.reduce((a,b,i)=>{ if(b===null)return a; return(b<(scores[a]??999)?i:a);},0);
+    rows+=`<tr><td><strong>${SHORT[d]}</strong> <span style="color:var(--muted);font-size:.75rem">${d.replace(/\(.*\)/,'').trim()}</span></td>`;
+    scores.forEach(s=>{
+      if(s===null){rows+=`<td><span class="badge gd">N/A</span></td>`;return;}
+      rows+=`<td><span class="badge ${ring(s)}">${s}%</span></td>`;
+    });
+    rows+=`<td><span class="badge ${ring(ov)}" style="font-weight:700">${ov}%</span></td>`;
+    rows+=`<td style="color:var(--red);font-size:.79rem;font-weight:600">${CRITERIA_NAMES[worst].split(':')[0]}</td></tr>`;
+  });
+  rows+='</tbody>';
+  document.getElementById('summary-tbl').innerHTML=rows;
+}
+
+// ══════════════════════════════════════════════════════
+// DEPT SELECTOR
+// ══════════════════════════════════════════════════════
+function initDeptSelector(){
+  const container=document.getElementById('dept-selector');
+  container.innerHTML=DEPTS.map(d=>{
+    const ov=getOverallScore(d);
+    return `<button class="dept-btn" onclick="renderDeptReport('${d}',this)">
+      <div class="abbr">${SHORT[d]}</div>
+      <div class="name">${d.replace(/\(.*\)/,'').trim()}</div>
+      <span class="score ${ring(ov)}">${ov}%</span>
+    </button>`;
+  }).join('');
+}
+
+function renderDeptReport(dept,btn){
+  document.querySelectorAll('.dept-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+
+  const ov=getOverallScore(dept);
+  const criteriaScores=CRITERIA_KEYS.map(k=>getCriteriaScore(dept,k));
+
+  // Build score pills
+  const pills=CRITERIA_KEYS.map((k,i)=>{
+    const s=criteriaScores[i];
+    if(s===null)return'';
+    return `<div class="score-pill"><div class="pv ${ring(s)}">${s}%</div><div class="pl">C-${i+1}</div></div>`;
+  }).join('');
+
+  // Build criteria sections
+  let critSections='';
+  CRITERIA_KEYS.forEach((key,ci)=>{
+    const t=TOTALS[key][dept];
+    if(!t||t.m===0)return;
+    const s=Math.round(t.a/t.m*100);
+    const deptData=DB[key][dept];
+    if(!deptData)return;
+    const labels=ALL_LABELS[ci];
+    const maxArr=ALL_MAX[ci];
+
+    // Color coding for header
+    const colors={excellent:{bg:'#1a6b3c',lbg:'#eaf5ef',tc:'#1a6b3c'},good:{bg:'#1a4a7a',lbg:'#eaf1fb',tc:'#1a4a7a'},average:{bg:'#7a5c00',lbg:'#fdf6e0',tc:'#7a5c00'},poor:{bg:'#b5451b',lbg:'#fdf0eb',tc:'#b5451b'},na:{bg:'#888',lbg:'#f5f5f5',tc:'#888'}};
+    const cl=cls(s);
+    const col=colors[cl]||colors.na;
+
+    // Field rows
+    let fieldRows='';
+    let improvingFields=[];
+    let excellentFields=[];
+    deptData.forEach((val,i)=>{
+      if(i>=labels.length)return;
+      const m=maxArr[i];
+      const p=pct(val,m);
+      const fc=cls(p);
+      if(val==='NA'||val==='na'||val===''||val===null){
+        fieldRows+=`<div class="field-row na"><div class="field-name" style="color:var(--muted)">${labels[i]}</div><div class="field-score na">N/A</div><div></div></div>`;
+        return;
+      }
+      const v=parseFloat(val);
+      const barW=p!==null?Math.min(100,Math.round(p)):0;
+      fieldRows+=`<div class="field-row ${fc}">
+        <div class="field-name">${labels[i]}</div>
+        <div class="field-score ${fc}">${v.toFixed(2)}/${m}</div>
+        <div class="field-bar-wrap"><div class="field-bar" style="width:${barW}%;background:${p>=85?'#1a6b3c':p>=70?'#1a4a7a':p>=50?'#7a5c00':'#b5451b'}"></div></div>
+      </div>`;
+      if(p!==null&&p<60){
+        const gap=(m-v).toFixed(2);
+        improvingFields.push({lbl:labels[i],scored:v,max:m,p:Math.round(p),gap,idx:i});
+      }
+      if(p!==null&&p>=85) excellentFields.push(labels[i]);
+    });
+
+    // Improvement recommendations
+    let improveBlock='';
+    if(improvingFields.length>0){
+      const recs=improvingFields.map(f=>{
+        const custom=(MEASURES[key]||{})[f.idx];
+        const base=`<strong>${f.lbl}</strong> – scored ${f.scored}/${f.max} (${f.p}%). Gap: +${f.gap} points.`;
+        const steps=custom?custom.map(m=>`<div class="improve-item">${m}</div>`).join(''):`<div class="improve-item">Document evidence and upload supporting files to drive for verification.</div><div class="improve-item">Review rubric criteria and address missing components systematically.</div>`;
+        return `<div style="margin-bottom:10px"><div style="font-size:.79rem;color:#7a2e10;font-weight:500;margin-bottom:4px">• ${base}</div>${steps}</div>`;
+      }).join('');
+      improveBlock=`<div class="improve-box"><h4><i>⚠</i> Fields needing improvement (${improvingFields.length} fields)</h4>${recs}</div>`;
+    }
+
+    let excellentBlock='';
+    if(excellentFields.length>0){
+      excellentBlock=`<div class="excellent-box"><h4>Excellent performance (${excellentFields.length} fields)</h4>${excellentFields.map(f=>`<div class="excellent-item">${f}</div>`).join('')}</div>`;
+    }
+
+    critSections+=`<div class="criteria-section">
+      <div class="cs-header">
+        <div class="cs-num" style="background:${col.lbg};color:${col.bg}">${ci+1}</div>
+        <div class="cs-title">${CRITERIA_NAMES[ci]}</div>
+        <div class="cs-pct" style="background:${col.lbg};color:${col.tc}">${s}%</div>
+      </div>
+      <div class="fields-grid">${fieldRows}</div>
+      ${improveBlock}${excellentBlock}
+    </div>`;
+  });
+
+  const html=`<div class="dept-report">
+    <div class="dept-header">
+      <div>
+        <div class="tag">${SHORT[dept]}</div>
+        <h2>${dept}</h2>
+        <div style="color:rgba(247,246,242,.5);font-size:.8rem;margin-top:4px">QAR Assessment 2024-25 · Overall Score: ${ov}%</div>
+      </div>
+      <div class="score-pills">${pills}</div>
+    </div>
+    ${critSections}
+  </div>`;
+  document.getElementById('dept-report-container').innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════
+// CRITERIA ANALYSIS
+// ══════════════════════════════════════════════════════
+function renderCriteriaAnalysis(){
+  let html='';
+  CRITERIA_KEYS.forEach((key,ci)=>{
+    const scores=DEPTS.map(d=>({dept:d,s:getCriteriaScore(d,key)})).filter(x=>x.s!==null).sort((a,b)=>b.s-a.s);
+    const avg=Math.round(scores.reduce((a,x)=>a+x.s,0)/scores.length);
+    html+=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;margin-bottom:20px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+        <h3 style="font-family:var(--font-head);font-size:1.1rem">${CRITERIA_NAMES[ci]}</h3>
+        <span style="background:var(--surface2);color:var(--muted);font-size:.75rem;padding:4px 12px;border-radius:4px">Avg: ${avg}%</span>
+      </div>
+      <div style="display:grid;gap:6px">`;
+    scores.forEach(({dept,s})=>{
+      const cl=cls(s);
+      const colors={excellent:['#eaf5ef','#1a6b3c'],good:['#eaf1fb','#1a4a7a'],average:['#fdf6e0','#7a5c00'],poor:['#fdf0eb','#b5451b'],na:['#f5f5f5','#888']};
+      const [bg,tc]=colors[cl];
+      html+=`<div style="display:grid;grid-template-columns:80px 1fr 50px;gap:10px;align-items:center">
+        <span style="font-size:.78rem;font-weight:600;color:var(--muted)">${SHORT[dept]}</span>
+        <div style="background:rgba(0,0,0,.06);border-radius:3px;height:8px;overflow:hidden">
+          <div style="height:100%;border-radius:3px;background:${tc};width:${s}%"></div>
+        </div>
+        <span style="font-size:.8rem;font-weight:600;color:${tc};text-align:right">${s}%</span>
+      </div>`;
+    });
+    html+='</div></div>';
+  });
+  document.getElementById('criteria-content').innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════
+// ACTION PLAN
+// ══════════════════════════════════════════════════════
+function renderActionPlan(){
+  const actions=[
+    {priority:'Critical',color:'#b5451b',bg:'#fdf0eb',icon:'🔴',title:'Research & Innovation (Criteria IV) – All Departments',items:[
+      'Establish a Departmental Research Committee (DRC) to drive funded project applications',
+      'Target: every faculty member submits ≥1 funding proposal per year (DST-SERB, AICTE-RPS, VGST)',
+      'Create a PhD pipeline: identify eligible students and register under faculty guides at VTU',
+      'Organize bi-annual paper writing workshops; set target of 1 Scopus/WoS paper per faculty/year',
+      'Formalize consultancy through VVCE\'s industry interface; log all revenue-generating activity',
+      'Track and improve h-index and citation metrics through ResearchGate/Google Scholar profiles',
+    ]},
+    {priority:'Critical',color:'#b5451b',bg:'#fdf0eb',icon:'🔴',title:'Criteria II – Chemistry, Maths (major gaps); Syllabus Revision & New Courses (all depts)',items:[
+      'Dept of Chemistry and Maths: immediately upload all curriculum documents to the shared drive',
+      'All departments: review courses for employability skill content; map against NEP 2020 outcomes',
+      'Conduct Board of Studies meeting; revise at least 30% of courses per NAAC requirements',
+      'Propose 1 new elective course each year; document BOA/BOS approval with minutes',
+      'Register more students for SWAYAM/NPTEL value-added courses and maintain enrollment records',
+    ]},
+    {priority:'High',color:'#7a5c00',bg:'#fdf6e0',icon:'🟡',title:'Student Placement & Higher Studies (Criteria V)',items:[
+      'Establish a 12-month placement calendar with mock interviews, aptitude drives starting from 2nd year',
+      'Partner with 5+ new companies per department for campus drives each year',
+      'Create a GATE/GRE coaching program within department; track and record student progression',
+      'Monitor 2nd year academic performance closely; deploy early intervention for at-risk students',
+      'Build alumni network for referrals; invite alumni for "career insights" sessions every semester',
+    ]},
+    {priority:'High',color:'#7a5c00',bg:'#fdf6e0',icon:'🟡',title:'FDPs, Workshops & Conferences (Criteria III)',items:[
+      'Host minimum 2 FDPs per department per year; apply for AICTE-sponsored FDP funding',
+      'Organize at least 1 national/state-level symposium per department per year',
+      'Schedule mandatory industry visits every semester; obtain pre/post-visit documentation',
+      'Invite 2 external industry experts as guest lecturers per semester per department',
+    ]},
+    {priority:'Medium',color:'#1a4a7a',bg:'#eaf1fb',icon:'🔵',title:'Faculty Retention & FDP Participation (Criteria VI)',items:[
+      'Target 100% faculty completion of at least 1 FDP/STTP per year; centralize certificate tracking',
+      'Review faculty workload; ensure equitable distribution across all committee memberships',
+      'Implement mentoring program for newly-joined faculty for their first two semesters',
+      'Encourage and financially support faculty pursuing PhD through study leave policies',
+    ]},
+    {priority:'Excellence',color:'#1a6b3c',bg:'#eaf5ef',icon:'🟢',title:'Sustain Existing Strengths',items:[
+      'Criteria I (Vision & Mission): All engineering departments scored 100% – maintain documentation quality',
+      'Criteria III (Admin & Facilities): 90%+ scores across all departments – continue systematic upkeep',
+      'Criteria VI (Faculty): High scores (85%+) for most departments – keep FDP momentum',
+      'Civil Engineering: Highest overall performer – share best practices with other departments',
+      'CSE & ISE: Consistent high scorers across criteria – encourage internal peer review sharing',
+    ]},
+  ];
+
+  let html='<h3 style="font-family:var(--font-head);font-size:1.2rem;margin-bottom:20px">Consolidated Action Plan – Priority-wise</h3>';
+  actions.forEach(a=>{
+    html+=`<div style="background:${a.bg};border:1px solid ${a.color}33;border-left:4px solid ${a.color};border-radius:8px;padding:18px 20px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px">
+        <span style="background:${a.color};color:#fff;font-size:.7rem;font-weight:600;padding:2px 10px;border-radius:4px;text-transform:uppercase">${a.priority}</span>
+        <strong style="font-size:.88rem;color:${a.color}">${a.title}</strong>
+      </div>
+      <ul style="list-style:none;padding:0;display:grid;gap:6px">
+        ${a.items.map(it=>`<li style="font-size:.8rem;color:${a.color};display:flex;gap:8px"><span style="flex-shrink:0;margin-top:1px">•</span><span>${it}</span></li>`).join('')}
+      </ul>
+    </div>`;
+  });
+
+  // Timeline
+  html+=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:22px;margin-top:8px">
+    <h4 style="font-family:var(--font-head);font-size:1rem;margin-bottom:16px">Implementation Timeline</h4>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+      ${[
+        {q:'Immediate (Dec–Jan)',items:['Upload all missing documents to drives','Submit 1 research funding proposal per dept','Identify slow learners; assign mentors']},
+        {q:'Short-term (Feb–Mar)',items:['Host minimum 1 FDP per department','Conduct BoS meeting for curriculum revision','Start departmental placement bootcamp']},
+        {q:'Mid-term (Apr–Jun)',items:['Register PhD scholars under faculty guides','Organize national/state symposium','Review and update all website content']},
+        {q:'Long-term (Jul–Nov)',items:['Track funded project outcomes','Monitor research paper submissions','Annual IQAC review and course corrections']},
+      ].map(({q,items})=>`<div style="background:var(--surface2);border-radius:8px;padding:14px">
+        <div style="font-weight:600;font-size:.8rem;color:var(--accent);margin-bottom:8px">${q}</div>
+        ${items.map(it=>`<div style="font-size:.77rem;color:var(--muted);padding:3px 0;border-bottom:1px solid var(--border)">→ ${it}</div>`).join('')}
+      </div>`).join('')}
+    </div>
+  </div>`;
+
+  document.getElementById('actions-content').innerHTML=html;
+}
+
+// ══════════════════════════════════════════════════════
+// SECTION SWITCHING
+// ══════════════════════════════════════════════════════
+let sectionInited={};
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(!sectionInited[id]){
+    sectionInited[id]=true;
+    if(id==='criteria')renderCriteriaAnalysis();
+    else if(id==='actions')renderActionPlan();
+  }
+}
+
+// INIT
+initDeptSelector();
+initOverviewCharts();
+sectionInited['overview']=true;
+// Show AIML as default on dept tab
+setTimeout(()=>{
+  const first=document.querySelector('.dept-btn');
+  if(first){renderDeptReport(DEPTS[0],first);}
+},50);
+</script>
+</body>
+</html>

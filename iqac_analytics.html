@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IQAC Analytics Dashboard – VVCE, Mysuru | 2024-25</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #30363d;
+    --accent: #f0883e;
+    --accent2: #58a6ff;
+    --green: #3fb950;
+    --yellow: #d29922;
+    --red: #f85149;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --font-head: 'DM Serif Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #1a2332 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 32px 40px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,136,62,0.12) 0%, transparent 70%);
+  }
+  .header-inner { max-width: 1400px; margin: 0 auto; }
+  .header h1 { font-family: var(--font-head); font-size: 2.2rem; color: var(--text); letter-spacing: -0.02em; }
+  .header h1 span { color: var(--accent); font-style: italic; }
+  .header-sub { color: #ffffff; font-size: 0.85rem; margin-top: 6px; font-weight: 300; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* ─── NAV TABS ─── */
+  .nav-tabs {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+  }
+  .nav-tabs button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    padding: 14px 18px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .nav-tabs button:hover { color: var(--text); }
+  .nav-tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* ─── MAIN CONTENT ─── */
+  .main { max-width: 1400px; margin: 0 auto; padding: 32px 40px; }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ─── STAT CARDS ─── */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    border-radius: 3px 0 0 3px;
+  }
+  .stat-card.green::after { background: var(--green); }
+  .stat-card.blue::after { background: var(--accent2); }
+  .stat-card.yellow::after { background: var(--yellow); }
+  .stat-card.red::after { background: var(--red); }
+  .stat-val { font-family: var(--font-head); font-size: 2rem; color: var(--text); }
+  .stat-label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-family: var(--font-head);
+    font-size: 1.3rem;
+    color: var(--text);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ─── DEPT SCORE CARDS ─── */
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .dept-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .dept-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .dept-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 14px; line-height: 1.4; }
+  .dept-abbr { display: inline-block; background: var(--surface2); color: var(--accent); font-size: 0.72rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-bottom: 8px; letter-spacing: 0.04em; }
+
+  /* ─── PROGRESS BAR ─── */
+  .criteria-row { margin-bottom: 10px; }
+  .criteria-label { display: flex; justify-content: space-between; font-size: 0.77rem; margin-bottom: 4px; }
+  .criteria-label span:first-child { color: var(--muted); }
+  .criteria-label span:last-child { color: var(--text); font-weight: 600; }
+  .progress-track {
+    background: var(--surface2);
+    border-radius: 4px;
+    height: 6px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.6s ease;
+  }
+
+  /* ─── OVERALL SCORE RING ─── */
+  .dept-score-display {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .score-ring {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-head);
+    font-size: 0.95rem;
+    font-weight: bold;
+    flex-shrink: 0;
+    border: 3px solid;
+  }
+  .score-ring.excellent { border-color: var(--green); color: var(--green); }
+  .score-ring.good { border-color: var(--accent2); color: var(--accent2); }
+  .score-ring.average { border-color: var(--yellow); color: var(--yellow); }
+  .score-ring.poor { border-color: var(--red); color: var(--red); }
+
+  /* ─── CRITERIA TABLE ─── */
+  .table-wrap { overflow-x: auto; margin-bottom: 36px; }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: var(--surface2);
+    color: var(--muted);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.82rem;
+    vertical-align: top;
+  }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .score-cell { font-weight: 600; }
+  .score-high { color: var(--green); }
+  .score-mid { color: var(--yellow); }
+  .score-low { color: var(--red); }
+  .score-na { color: var(--muted); }
+
+  /* ─── IMPROVEMENT TAG ─── */
+  .tag-improve {
+    display: inline-block;
+    background: rgba(248,81,73,0.15);
+    color: var(--red);
+    border: 1px solid rgba(248,81,73,0.3);
+    font-size: 0.68rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+  .tag-ok {
+    display: inline-block;
+    background: rgba(63,185,80,0.1);
+    color: var(--green);
+    border: 1px solid rgba(63,185,80,0.25);
+    font-size: 0.68rem;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+  }
+
+  /* ─── DEPT DETAIL VIEW ─── */
+  .detail-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 100;
+    overflow-y: auto;
+    padding: 40px 20px;
+  }
+  .detail-modal.open { display: block; }
+  .detail-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+  .detail-box h2 { font-family: var(--font-head); font-size: 1.5rem; margin-bottom: 6px; }
+  .detail-close {
+    float: right;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+  }
+
+  /* ─── HEATMAP ─── */
+  .heatmap-grid { overflow-x: auto; }
+  .heatmap-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+  .heatmap-table th {
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.68rem;
+    padding: 6px 4px;
+    text-align: center;
+    border: none;
+  }
+  .heatmap-table th.dept-col { text-align: right; padding-right: 10px; max-width: 160px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .heatmap-table td {
+    padding: 4px;
+    border: 2px solid var(--bg);
+    text-align: center;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.73rem;
+    min-width: 44px;
+  }
+  .heatmap-table td.dept-name-cell {
+    text-align: right;
+    padding-right: 10px;
+    font-weight: 400;
+    color: var(--muted);
+    font-size: 0.75rem;
+    background: transparent;
+    border: none;
+    white-space: nowrap;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn { background: var(--accent); color: #000; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-family: var(--font-body); font-weight: 600; font-size: 0.82rem; }
+  .btn:hover { opacity: 0.9; }
+
+  @media (max-width: 768px) {
+    .main { padding: 20px; }
+    .header { padding: 20px; }
+    .nav-tabs { padding: 0 20px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <h1>IQAC <span>QAR</span> Dashboard</h1>
+    <div class="header-sub">VVCE, Mysuru &nbsp;·&nbsp; Academic Year 2024-25 &nbsp;·&nbsp; Event: DeptFiles &nbsp;·&nbsp; All 6 QAR Criteria</div>
+  </div>
+</div>
+
+<div class="nav-tabs">
+  <button class="active" onclick="showTab('overview')">Overview</button>
+  <button onclick="showTab('heatmap')">Score Heatmap</button>
+  <button onclick="showTab('c1')">Criteria I – Vision & Mission</button>
+  <button onclick="showTab('c2')">Criteria II – Curriculum & Teaching</button>
+  <button onclick="showTab('c3')">Criteria III – Admin & Facilities</button>
+  <button onclick="showTab('c4')">Criteria IV – Research</button>
+  <button onclick="showTab('c5')">Criteria V – Student Performance</button>
+  <button onclick="showTab('c6')">Criteria VI – Faculty</button>
+  <button onclick="showTab('improvement')">Improvement Areas</button>
+</div>
+
+<div class="main">
+
+<!-- ════════════════ OVERVIEW ════════════════ -->
+<div id="tab-overview" class="tab-content active">
+  <div class="stat-grid">
+    <div class="stat-card green">
+      <div class="stat-val">11</div>
+      <div class="stat-label">Departments Evaluated</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-val">6</div>
+      <div class="stat-label">QAR Criteria</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val">100%</div>
+      <div class="stat-label">Criteria I Average (Eng.)</div>
+    </div>
+    <div class="stat-card yellow">
+      <div class="stat-val">52.99%</div>
+      <div class="stat-label">Lowest Score (AIML, C-IV)</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-val">26.66%</div>
+      <div class="stat-label">Lowest Dept Score (Maths, C-IV)</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Department Overall Scores Across All Criteria</h2>
+  <div class="dept-grid" id="overview-cards"></div>
+</div>
+
+<!-- ════════════════ HEATMAP ════════════════ -->
+<div id="tab-heatmap" class="tab-content">
+  <h2 class="section-title">Criteria-wise Score Heatmap (% of max points)</h2>
+  <p style="color:var(--muted);margin-bottom:20px;font-size:0.82rem;">Scores are percentage of maximum applicable points. Green ≥ 85%, Yellow 60–84%, Red &lt; 60%.</p>
+  <div class="heatmap-grid" id="heatmap-container"></div>
+</div>
+
+<!-- ════════════════ CRITERIA TABS ════════════════ -->
+<div id="tab-c1" class="tab-content">
+  <h2 class="section-title">Criteria I – Vision, Mission & PEOs (Max: 50 pts)</h2>
+  <div id="c1-table"></div>
+</div>
+<div id="tab-c2" class="tab-content">
+  <h2 class="section-title">Criteria II – Curricular Aspects, Teaching & Learning (Max: 100 pts)</h2>
+  <div id="c2-table"></div>
+</div>
+<div id="tab-c3" class="tab-content">
+  <h2 class="section-title">Criteria III – Administrative Module, Facilities & Technical Support (Max: 200 pts)</h2>
+  <div id="c3-table"></div>
+</div>
+<div id="tab-c4" class="tab-content">
+  <h2 class="section-title">Criteria IV – Research, Innovations & Extension (Max: 100 pts)</h2>
+  <div id="c4-table"></div>
+</div>
+<div id="tab-c5" class="tab-content">
+  <h2 class="section-title">Criteria V – Students' Performance, Support & Progression (Max: 100 pts)</h2>
+  <div id="c5-table"></div>
+</div>
+<div id="tab-c6" class="tab-content">
+  <h2 class="section-title">Criteria VI – Faculty Information & Contributions</h2>
+  <div id="c6-table"></div>
+</div>
+
+<!-- ════════════════ IMPROVEMENT AREAS ════════════════ -->
+<div id="tab-improvement" class="tab-content">
+  <h2 class="section-title">Department-wise Improvement Areas</h2>
+  <p style="color:var(--muted);margin-bottom:24px;font-size:0.82rem;">Fields scoring below 60% of their maximum points are flagged for improvement. Zero-scoring fields are critical gaps.</p>
+  <div id="improvement-content"></div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+// ══════════════════════════════════════════════
+// DATA DEFINITIONS
+// ══════════════════════════════════════════════
+
+const DEPTS = [
+  'Artificial Intelligence and Machine Learning (AIML)',
+  'Civil Engineering (CE)',
+  'Computer Science and Engineering (CSE)',
+  'Department of Chemistry',
+  'Department of Mathematics',
+  'Department of Physics',
+  'Electrical and Electronics Engineering (EEE)',
+  'Electronics and Communication Engineering (ECE)',
+  'Information Science and Engineering (ISE)',
+  'Master of Business Administration (MBA)',
+  'Mechanical Engineering (ME)',
+];
+
+const SHORT = {
+  'Artificial Intelligence and Machine Learning (AIML)': 'AIML',
+  'Civil Engineering (CE)': 'CE',
+  'Computer Science and Engineering (CSE)': 'CSE',
+  'Department of Chemistry': 'Chem',
+  'Department of Mathematics': 'Maths',
+  'Department of Physics': 'Physics',
+  'Electrical and Electronics Engineering (EEE)': 'EEE',
+  'Electronics and Communication Engineering (ECE)': 'ECE',
+  'Information Science and Engineering (ISE)': 'ISE',
+  'Master of Business Administration (MBA)': 'MBA',
+  'Mechanical Engineering (ME)': 'ME',
+};
+
+// ── Criteria I labels (14 fields)
+const C1_LABELS = [
+  'Vision & Mission of Dept & Institute',
+  'PEOs, Mapping with Mission',
+  'Process for defining Vision, Mission, PEOs',
+  'Program Outcomes (POs)',
+  'Program Specific Outcomes (PSOs)',
+  'Course Syllabus with Overview, Objectives & Outcomes',
+  'CO mapping with POs & PSOs (incl. 1st yr)',
+  'Course Attainment (CIE & SEE) 2024-25',
+  'PO & PSO Attainment (Direct, Indirect & Final)',
+  'Indirect assessment formats – collection & analysis',
+  'Assessment of POs & PSOs – Continuous Improvement',
+  'Content beyond syllabus delivery details',
+  'Vision, Mission, PEOs, POs, COs published',
+  'About the Department (Website updated)',
+];
+const C1_MAX = [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5];
+
+// ── Criteria II labels (17 fields)
+const C2_LABELS = [
+  'Process for designing curriculum',
+  'Structure of the Curriculum',
+  'Components of the curriculum',
+  'Curriculum relevance (local, national…)',
+  'Syllabus revision percentage (C1)',
+  'Courses: employability/entrepreneurship/skill (C2)',
+  'New courses introduced (C3)',
+  'CBCS implementation (C4)',
+  'Value-added courses for life skills',
+  'Students enrolled in value-added courses (C5)',
+  'Students undertaking field projects/internships (C6)',
+  'List of Student Projects (Process, Allotment, Eval)',
+  'Processes to improve Teaching & Learning quality',
+  'Identification of Advanced and Slow students',
+  'ICT enabled tools used by teachers',
+  'Teachers completing online courses (C7)',
+  'Students completing online courses (C8)',
+];
+const C2_MAX = [5,5,5,5,5,5,5,5,5,5,10,10,5,10,5,5,5];
+
+// ── Criteria III labels (35 fields)
+const C3_LABELS = [
+  'Department Area Details','Department Building Details',
+  'Approved Dept Budget 2024-25','Approved Lab Budget (Equipment & Consumable)',
+  'Dept Level Committees Details','Time Table','Mentoring Details',
+  'Dept Meeting Minutes','SPA Meeting Minutes',
+  'CAM Proceedings & Action Taken Reports',
+  'Dept Association Fund & Budget','Dept Library Details',
+  'Movement Register','Stock Ledger','Consumables Ledger',
+  'Barcode sticker on Equipment','Stock Verification Committee Reports (3 yrs)',
+  'Action on previous Stock Verification Report',
+  'Workshops for Students','FDPs conducted by Dept',
+  'Industry Visits (Current Semester)','Invited Lectures (Current Semester)',
+  'Student feedback on industry interaction',
+  'Dept activities in Newspapers (A1)',
+  'Intl/National/State Conferences/Symposia held',
+  'International Collaborations','Alumni Details',
+  'Av. Results % All Semesters (A2)','Av. Feedback % All Sem (A3)',
+  'No. of Ranks obtained',
+  'Adequate & well-equipped laboratories',
+  'Project laboratory and utilization',
+  'Maintenance of First Aid Box',
+  'Maintenance of Fire Extinguishers',
+  'Industry-supported laboratories',
+];
+const C3_MAX = [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,5,5,5,5,5,5,5];
+
+// ── Criteria IV labels (14 fields)
+const C4_LABELS = [
+  'Teachers recognized as research guides (R1)',
+  'Ph.Ds registered per teacher (R2)',
+  'Research papers per teacher in Journals (R3)',
+  'Books & chapters in edited volumes (R4)',
+  'Bibliometrics – avg Citation index (R5)',
+  'Bibliometrics – h-index of Institution (R6)',
+  'Teachers awarded natl/intl fellowship (R7)',
+  'Teachers having research projects (R8)',
+  'Research projects funded by govt/non-govt agencies',
+  'Revenue from consultancy & corporate training',
+  'Collaborative activities per year (R9)',
+  'Functional MOUs',
+  'Proposals sent to funding agencies',
+  'Patents applied/sanctioned till date',
+];
+const C4_MAX = [5,5,5,5,10,10,5,5,10,10,5,5,10,10];
+
+// ── Criteria V labels (16 fields)
+const C5_LABELS = [
+  'Student Details','Students admission details',
+  'Enrolment Ratio (S1/10)',
+  'Students graduated without backlogs',
+  'Students graduated in stipulated period',
+  'Success Rate in stipulated period',
+  'Academic Performance – 1st Year (S4)',
+  'Academic Performance – 2nd Year (S5)',
+  'Placement, Higher Studies & Entrepreneurship (S6)',
+  'Student progression to higher education (S7)',
+  'Professional Activities (Societies, Publications)',
+  'Inter-institute events (Papers S8, Awards S9)',
+  'Students qualifying state/national exams (S10)',
+  'Awards/medals in Sports/Cultural',
+  'Scholarship Details',
+  'AICTE Activity Points – Summary Sheet',
+];
+const C5_MAX = [5,5,10,5,5,10,5,5,10,5,10,10,5,2.5,2.5,5];
+
+// ── Criteria VI labels (14 fields)
+const C6_LABELS = [
+  'Faculty Information',
+  'Student-Faculty Ratio (F1)',
+  'First Year Student-Faculty Ratio (F2)',
+  'Faculty Cadre Proportion (F3)',
+  'Faculty Qualification (F4)',
+  'Qualification of Faculty – 1st Year Common Courses (F5)',
+  'Faculty Retention',
+  'Innovations by Faculty in Teaching & Learning',
+  'Faculty in FDP/training/STTPs (F5)',
+  'Avg % teachers in online/face-to-face FDPs (F6)',
+  'Visiting/Adjunct/Emeritus Faculty',
+  'Technical & Non-Teaching Staff Details',
+  'Distribution of Teaching Load 2024-25',
+  'Workload & Committees Membership',
+];
+const C6_MAX = [5,10,10,10,10,10,5,5,10,10,2.5,5,5,2.5];
+
+// ══════════════════════════════════════════════
+// RAW DATA (from DB)
+// ══════════════════════════════════════════════
+
+const C1 = {
+  'Computer Science and Engineering (CSE)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Electronics and Communication Engineering (ECE)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Mechanical Engineering (ME)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Civil Engineering (CE)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Electrical and Electronics Engineering (EEE)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Information Science and Engineering (ISE)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Artificial Intelligence and Machine Learning (AIML)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Master of Business Administration (MBA)': [2.5,2.5,2.5,2.5,2.5,2.5,5,5,5,5,5,5,2.5,2.5],
+  'Department of Physics': [2.5,'NA',2.5,2.5,'NA',2.5,'NA',5,'NA','NA','NA',5,2.5,2.5],
+  'Department of Mathematics': [2.5,'NA',2.5,2.5,'NA',2.5,0,0,'NA','NA','NA',0,2.5,2.5],
+  'Department of Chemistry': [2.5,'NA','NA','NA','NA',2.5,0,0,'NA','NA','NA',0,2.5,2.5],
+};
+const C1_TOTALS = {
+  'Computer Science and Engineering (CSE)': {assigned:50,max:50},
+  'Electronics and Communication Engineering (ECE)': {assigned:50,max:50},
+  'Mechanical Engineering (ME)': {assigned:50,max:50},
+  'Civil Engineering (CE)': {assigned:50,max:50},
+  'Electrical and Electronics Engineering (EEE)': {assigned:50,max:50},
+  'Information Science and Engineering (ISE)': {assigned:50,max:50},
+  'Artificial Intelligence and Machine Learning (AIML)': {assigned:50,max:50},
+  'Master of Business Administration (MBA)': {assigned:50,max:50},
+  'Department of Physics': {assigned:25,max:25},
+  'Department of Mathematics': {assigned:15,max:30},
+  'Department of Chemistry': {assigned:10,max:25},
+};
+
+const C2 = {
+  'Computer Science and Engineering (CSE)': [5,5,5,5,.65,.197,2.85,5,5,5,10,10,5,10,5,5,5],
+  'Information Science and Engineering (ISE)': [5,5,5,5,.5145,2.3,.73,5,5,3.4,9.75,10,5,10,5,5,5],
+  'Artificial Intelligence and Machine Learning (AIML)': [5,5,5,5,1,.34,.20,5,5,5,10,10,5,10,5,5,5],
+  'Master of Business Administration (MBA)': [5,5,5,5,2,.67,1,5,5,5,10,10,5,10,5,4.33,5],
+  'Department of Mathematics': [0,0,0,0,.6,'na',.2,'na','na','na','na','na',0,0,5,5,'na'],
+  'Department of Physics': ['na',0,0,0,5,'na','na',1,'na','na','na','na',5,10,5,5,5],
+  'Department of Chemistry': [3,0,0,0,.2,'na',.20,'na','na','na','na','na',0,0,0,0,0],
+  'Mechanical Engineering (ME)': [5,5,5,5,1,4.16,2.6,5,5,5,10,10,5,10,5,5,5],
+  'Electrical and Electronics Engineering (EEE)': [5,5,5,5,1.45,1.6,1.9,5,1.1,2.8,10,10,5,10,5,5,5],
+  'Civil Engineering (CE)': [5,5,5,5,4.25,4.6,3.9,5,5,5,10,10,5,10,5,5,5],
+  'Electronics and Communication Engineering (ECE)': [5,5,5,5,1,.75,1,5,5,5,10,10,5,10,5,5,5],
+};
+const C2_TOTALS = {
+  'Computer Science and Engineering (CSE)': {assigned:88.70,max:100},
+  'Information Science and Engineering (ISE)': {assigned:86.69,max:100},
+  'Artificial Intelligence and Machine Learning (AIML)': {assigned:86.54,max:100},
+  'Master of Business Administration (MBA)': {assigned:88.00,max:100},
+  'Department of Mathematics': {assigned:10.80,max:55},
+  'Department of Physics': {assigned:36.00,max:55},
+  'Department of Chemistry': {assigned:3.40,max:60},
+  'Mechanical Engineering (ME)': {assigned:92.76,max:100},
+  'Electrical and Electronics Engineering (EEE)': {assigned:83.85,max:100},
+  'Civil Engineering (CE)': {assigned:97.75,max:100},
+  'Electronics and Communication Engineering (ECE)': {assigned:87.75,max:100},
+};
+
+const C3 = {
+  'Computer Science and Engineering (CSE)': [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,9.25,4.05,5,5,5,5,5,5],
+  'Electrical and Electronics Engineering (EEE)': [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8.7,4.1,5,5,5,5,5,5],
+  'Department of Physics': [10,5,10,10,5,5,10,5,'NA','NA','NA',5,5,5,5,5,5,5,0,0,'NA',5,'NA',0,0,5,'NA',9.79,4.39,'NA',5,'NA',5,5,'NA'],
+  'Artificial Intelligence and Machine Learning (AIML)': [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,2.5,5,5,5,5,0,5,5,9.19,4.15,5,5,5,5,5,5],
+  'Civil Engineering (CE)': [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6.41,4.05,5,5,5,5,5,5],
+  'Electronics and Communication Engineering (ECE)': [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,3,5,3,5,5,5,5,8.92,4.05,5,5,5,5,5,5],
+  'Mechanical Engineering (ME)': [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,1,5,2,5,5,5,5,6.89,4.2,5,5,5,5,5,5],
+  'Department of Mathematics': [10,5,10,'NA',5,5,10,5,'NA','NA','NA',5,5,5,'NA','NA',5,5,4,2.5,'NA',5,'NA',5,0,5,'NA',9.29,4.3,'NA','NA','NA',5,5,'NA'],
+  'Master of Business Administration (MBA)': [10,5,10,'NA',5,5,5,5,5,5,5,'NA',5,5,0,5,5,5,2,2,2,2,'NA',5,5,5,2,7.16,4.5,5,5,'NA',5,5,'NA'],
+  'Information Science and Engineering (ISE)': [10,5,10,10,5,5,10,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8.91,4.15,5,5,5,5,5,5],
+  'Department of Chemistry': [10,5,10,10,5,5,10,5,'NA','NA','NA','NA',5,5,5,5,5,5,2.5,0,'NA',5,'NA',5,0,5,'NA',9.19,4.25,'NA',5,'NA',5,5,'NA'],
+};
+const C3_TOTALS = {
+  'Computer Science and Engineering (CSE)': {assigned:198.30,max:200},
+  'Electrical and Electronics Engineering (EEE)': {assigned:197.80,max:200},
+  'Department of Physics': {assigned:134.18,max:155},
+  'Artificial Intelligence and Machine Learning (AIML)': {assigned:190.84,max:200},
+  'Civil Engineering (CE)': {assigned:195.46,max:200},
+  'Electronics and Communication Engineering (ECE)': {assigned:193.97,max:200},
+  'Mechanical Engineering (ME)': {assigned:189.09,max:200},
+  'Department of Mathematics': {assigned:120.09,max:130},
+  'Master of Business Administration (MBA)': {assigned:141.66,max:170},
+  'Information Science and Engineering (ISE)': {assigned:198.06,max:200},
+  'Department of Chemistry': {assigned:135.94,max:150},
+};
+
+const C4 = {
+  'Civil Engineering (CE)': [1.67,5,5,5,10,10,0.67,1.67,0,10,5,5,10,10],
+  'Electronics and Communication Engineering (ECE)': [2.16,5,5,1.08,10,10,0,0.13,4,0,1.30,5,10,8],
+  'Mechanical Engineering (ME)': [2.63,1,4.34,2.37,10,10,0.26,0.79,10,10,5,5,10,10],
+  'Department of Chemistry': [3.57,5,5,2.85,10,10,0,0,0,0,3.57,0,10,8],
+  'Computer Science and Engineering (CSE)': [0.71,5,3.93,3.57,10,10,0.35,0.35,0,10,4.9,5,10,10],
+  'Artificial Intelligence and Machine Learning (AIML)': [0.28,0,0.83,3.6,10,10,0.28,0,0,0,5,5,10,8],
+  'Information Science and Engineering (ISE)': [1,4,1,3,10,10,0.4,0.8,0,0,5,5,10,8],
+  'Electrical and Electronics Engineering (EEE)': [1.65,5,5,5,10,10,1.33,0.33,0,0,5,5,10,8],
+  'Master of Business Administration (MBA)': [1.05,2.5,2.37,5,10,10,0.26,0.79,0,0,5,5,0,2],
+  'Department of Mathematics': [1.19,1.432,4.04,0,10,10,0,0,0,0,0,0,0,0],
+  'Department of Physics': [3.55,3,5,5,10,10,0,1.43,0,0,5,0,10,8],
+};
+const C4_TOTALS = {
+  'Civil Engineering (CE)': {assigned:79.01,max:100},
+  'Electronics and Communication Engineering (ECE)': {assigned:61.67,max:100},
+  'Mechanical Engineering (ME)': {assigned:81.39,max:100},
+  'Department of Chemistry': {assigned:57.99,max:100},
+  'Computer Science and Engineering (CSE)': {assigned:73.81,max:100},
+  'Artificial Intelligence and Machine Learning (AIML)': {assigned:52.99,max:100},
+  'Information Science and Engineering (ISE)': {assigned:58.20,max:100},
+  'Electrical and Electronics Engineering (EEE)': {assigned:66.31,max:100},
+  'Master of Business Administration (MBA)': {assigned:49.97,max:100},
+  'Department of Mathematics': {assigned:26.66,max:100},
+  'Department of Physics': {assigned:60.98,max:100},
+};
+
+const C5 = {
+  'Artificial Intelligence and Machine Learning (AIML)': [5,5,10,5,5,9.9,3.96,3.7,4.34,0.08,10,7.3,0.08,2.5,2.5,5],
+  'Master of Business Administration (MBA)': [5,5,9.843,'NA','NA',9.58,2.25,3.57,2.3,'NA',5,6,'NA',1.5,2.5,5],
+  'Electrical and Electronics Engineering (EEE)': [5,5,9.83,5,5,6.8,3.32,3.42,7.54,0.08,10,4.685,0.08,2.5,2.5,5],
+  'Information Science and Engineering (ISE)': [5,5,9.95,5,5,7.75,4.02,3.975,4.4,0,10,4.75,0,2.5,2.5,5],
+  'Computer Science and Engineering (CSE)': [5,5,10,5,5,7.79,3.975,3.855,6.61,0.1225,10,5.59,0.08,2.5,2.5,5],
+  'Civil Engineering (CE)': [5,5,10,5,5,4.7,2.66,2.785,7.9,0.095,10,6.66,0.33,2.5,2.5,5],
+  'Electronics and Communication Engineering (ECE)': [5,5,10,5,5,7.33,3.825,3.86,4.28,0.0051,10,8.27,0.055,2.5,2.5,5],
+  'Mechanical Engineering (ME)': [5,5,9.86,5,5,4.035,2.81,3.296,8.9,0,10,5.65,0.098,2.5,2.5,5],
+  'Department of Mathematics': ['NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA'],
+  'Department of Physics': ['NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA'],
+  'Department of Chemistry': ['NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA','NA'],
+};
+const C5_TOTALS = {
+  'Artificial Intelligence and Machine Learning (AIML)': {assigned:79.36,max:100},
+  'Master of Business Administration (MBA)': {assigned:57.54,max:80},
+  'Electrical and Electronics Engineering (EEE)': {assigned:75.75,max:100},
+  'Information Science and Engineering (ISE)': {assigned:74.84,max:100},
+  'Computer Science and Engineering (CSE)': {assigned:78.02,max:100},
+  'Civil Engineering (CE)': {assigned:75.13,max:100},
+  'Electronics and Communication Engineering (ECE)': {assigned:77.63,max:100},
+  'Mechanical Engineering (ME)': {assigned:74.65,max:100},
+  'Department of Mathematics': {assigned:0,max:0},
+  'Department of Physics': {assigned:0,max:0},
+  'Department of Chemistry': {assigned:0,max:0},
+};
+
+const C6 = {
+  'Civil Engineering (CE)': [5,10,10,10,10,10,5,5,10,10,'NA',5,5,2.5],
+  'Department of Physics': [5,'NA','NA',10,10,10,5,5,10,10,'NA',5,5,2.5],
+  'Department of Mathematics': [5,'NA','NA',10,10,10,5,5,5,5,'NA',0,5,2.5],
+  'Department of Chemistry': [5,'NA','NA',10,10,10,5,'',8.5,8.5,'NA',5,5,2.5],
+  'Electrical and Electronics Engineering (EEE)': [5,10,'NA',10,10,10,5,5,10,10,'2.5',5,5,2.5],
+  'Artificial Intelligence and Machine Learning (AIML)': [5,'NA',10,10,10,'NA',4,5,10,10,'NA',5,5,2.5],
+  'Electronics and Communication Engineering (ECE)': [5,10,10,10,10,10,5,5,7,5.1,2.5,5,5,2.5],
+  'Mechanical Engineering (ME)': [5,10,10,10,10,10,5,5,7,6.3,'NA',5,5,2.5],
+  'Computer Science and Engineering (CSE)': [5,10,10,10,10,10,4,5,7,6.19,'NA',5,5,2.5],
+  'Information Science and Engineering (ISE)': [5,10,10,10,10,10,5,5,6,5.1,'NA',5,5,2.5],
+  'Master of Business Administration (MBA)': [5,10,10,10,10,10,5,5,5,4.7,2.5,5,5,2.5],
+};
+const C6_TOTALS = {
+  'Civil Engineering (CE)': {assigned:97.50,max:97.50},
+  'Department of Physics': {assigned:77.50,max:77.50},
+  'Department of Mathematics': {assigned:62.50,max:77.50},
+  'Department of Chemistry': {assigned:69.50,max:77.50},
+  'Electrical and Electronics Engineering (EEE)': {assigned:89.50,max:90.00},
+  'Artificial Intelligence and Machine Learning (AIML)': {assigned:76.50,max:77.50},
+  'Electronics and Communication Engineering (ECE)': {assigned:92.10,max:100},
+  'Mechanical Engineering (ME)': {assigned:90.80,max:97.50},
+  'Computer Science and Engineering (CSE)': {assigned:89.69,max:97.50},
+  'Information Science and Engineering (ISE)': {assigned:88.60,max:97.50},
+  'Master of Business Administration (MBA)': {assigned:89.70,max:100},
+};
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+function pct(val, max) {
+  if (!val || val === 'NA' || val === 'na' || val === '' || max === 0) return null;
+  return Math.round((parseFloat(val) / parseFloat(max)) * 100);
+}
+
+function scoreClass(p) {
+  if (p === null) return 'score-na';
+  if (p >= 85) return 'score-high';
+  if (p >= 60) return 'score-mid';
+  return 'score-low';
+}
+
+function ringClass(p) {
+  if (p === null) return 'good';
+  if (p >= 85) return 'excellent';
+  if (p >= 70) return 'good';
+  if (p >= 50) return 'average';
+  return 'poor';
+}
+
+function barColor(p) {
+  if (p === null) return '#30363d';
+  if (p >= 85) return 'var(--green)';
+  if (p >= 60) return 'var(--yellow)';
+  return 'var(--red)';
+}
+
+function heatColor(p) {
+  if (p === null) return 'background:#1c2330;color:#555';
+  if (p >= 85) return 'background:rgba(63,185,80,0.2);color:#3fb950';
+  if (p >= 60) return 'background:rgba(210,153,34,0.2);color:#d29922';
+  return 'background:rgba(248,81,73,0.2);color:#f85149';
+}
+
+function getDeptScore(dept) {
+  const totals = [C1_TOTALS, C2_TOTALS, C3_TOTALS, C4_TOTALS, C5_TOTALS, C6_TOTALS];
+  let ta = 0, tm = 0;
+  totals.forEach(t => {
+    const d = t[dept];
+    if (d && d.max > 0) { ta += d.assigned; tm += d.max; }
+  });
+  return tm > 0 ? Math.round((ta / tm) * 100) : null;
+}
+
+// ══════════════════════════════════════════════
+// RENDER OVERVIEW
+// ══════════════════════════════════════════════
+function renderOverview() {
+  const container = document.getElementById('overview-cards');
+  const allTotals = [
+    {label:'Criteria I', totals:C1_TOTALS},
+    {label:'Criteria II', totals:C2_TOTALS},
+    {label:'Criteria III', totals:C3_TOTALS},
+    {label:'Criteria IV', totals:C4_TOTALS},
+    {label:'Criteria V', totals:C5_TOTALS},
+    {label:'Criteria VI', totals:C6_TOTALS},
+  ];
+
+  container.innerHTML = DEPTS.map(dept => {
+    const overall = getDeptScore(dept);
+    const criteriaRows = allTotals.map(ct => {
+      const d = ct.totals[dept];
+      if (!d || d.max === 0) return '';
+      const p = Math.round((d.assigned / d.max) * 100);
+      return `<div class="criteria-row">
+        <div class="criteria-label"><span>${ct.label}</span><span>${p}%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${p}%;background:${barColor(p)}"></div></div>
+      </div>`;
+    }).join('');
+
+    return `<div class="dept-card">
+      <div class="dept-abbr">${SHORT[dept]}</div>
+      <div class="dept-score-display">
+        <div class="score-ring ${ringClass(overall)}">${overall}%</div>
+        <div class="dept-name">${dept}</div>
+      </div>
+      ${criteriaRows}
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// RENDER HEATMAP
+// ══════════════════════════════════════════════
+function renderHeatmap() {
+  const criteriaLabels = ['C-I','C-II','C-III','C-IV','C-V','C-VI','Overall'];
+  const allTotals = [C1_TOTALS, C2_TOTALS, C3_TOTALS, C4_TOTALS, C5_TOTALS, C6_TOTALS];
+
+  let html = `<table class="heatmap-table"><thead><tr>
+    <th class="dept-col">Department</th>
+    ${criteriaLabels.map(l => `<th>${l}</th>`).join('')}
+  </tr></thead><tbody>`;
+
+  DEPTS.forEach(dept => {
+    html += `<tr><td class="dept-name-cell" title="${dept}">${SHORT[dept]} – ${dept.replace(/\(.*\)/,'').trim()}</td>`;
+    allTotals.forEach(totals => {
+      const d = totals[dept];
+      if (!d || d.max === 0) {
+        html += `<td style="background:#1c2330;color:#555">N/A</td>`;
+      } else {
+        const p = Math.round((d.assigned / d.max) * 100);
+        html += `<td style="${heatColor(p)}">${p}%</td>`;
+      }
+    });
+    const ov = getDeptScore(dept);
+    html += `<td style="${heatColor(ov)};font-weight:700">${ov ?? 'N/A'}%</td>`;
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  document.getElementById('heatmap-container').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// RENDER CRITERIA TABLE
+// ══════════════════════════════════════════════
+function renderCriteriaTable(containerId, data, labels, maxPts, totals) {
+  const depts = Object.keys(data);
+  let html = `<div class="table-wrap"><table>
+    <thead><tr>
+      <th style="min-width:40px">#</th>
+      <th style="min-width:280px">Field</th>
+      <th>Max</th>
+      ${depts.map(d => `<th title="${d}">${SHORT[d]}</th>`).join('')}
+    </tr></thead><tbody>`;
+
+  labels.forEach((lbl, i) => {
+    const max = maxPts[i];
+    html += `<tr><td style="color:var(--muted)">${i+1}</td><td>${lbl}</td><td style="color:var(--muted)">${max}</td>`;
+    depts.forEach(dept => {
+      const val = data[dept] ? data[dept][i] : null;
+      if (val === 'NA' || val === 'na' || val === null || val === undefined) {
+        html += `<td class="score-na">N/A</td>`;
+      } else {
+        const p = pct(val, max);
+        const cls = scoreClass(p);
+        const gap = max - parseFloat(val || 0);
+        const tag = p !== null && p < 60 ? `<span class="tag-improve">↑ needs +${gap.toFixed(1)}</span>` : (p >= 85 ? '<span class="tag-ok">✓</span>' : '');
+        html += `<td class="score-cell ${cls}">${parseFloat(val).toFixed(2)}${tag}</td>`;
+      }
+    });
+    html += '</tr>';
+  });
+
+  // Totals row
+  html += `<tr style="border-top:2px solid var(--border)">
+    <td colspan="2" style="font-weight:600;color:var(--text)">TOTAL / PERCENTAGE</td>
+    <td></td>
+    ${depts.map(d => {
+      const t = totals[d];
+      if (!t || t.max === 0) return '<td class="score-na">N/A</td>';
+      const p = Math.round((t.assigned / t.max) * 100);
+      return `<td class="score-cell ${scoreClass(p)}" style="font-weight:700">${t.assigned}/${t.max}<br><small>${p}%</small></td>`;
+    }).join('')}
+  </tr>`;
+
+  html += '</tbody></table></div>';
+  document.getElementById(containerId).innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// RENDER IMPROVEMENT AREAS
+// ══════════════════════════════════════════════
+function renderImprovement() {
+  const allCriteria = [
+    {name:'Criteria I – Vision, Mission & PEOs', data:C1, labels:C1_LABELS, max:C1_MAX},
+    {name:'Criteria II – Curriculum & Teaching', data:C2, labels:C2_LABELS, max:C2_MAX},
+    {name:'Criteria III – Admin & Facilities', data:C3, labels:C3_LABELS, max:C3_MAX},
+    {name:'Criteria IV – Research', data:C4, labels:C4_LABELS, max:C4_MAX},
+    {name:'Criteria V – Student Performance', data:C5, labels:C5_LABELS, max:C5_MAX},
+    {name:'Criteria VI – Faculty', data:C6, labels:C6_LABELS, max:C6_MAX},
+  ];
+
+  let html = '';
+  DEPTS.forEach(dept => {
+    const issues = [];
+    allCriteria.forEach(cr => {
+      const deptData = cr.data[dept];
+      if (!deptData) return;
+      deptData.forEach((val, i) => {
+        if (val === 'NA' || val === 'na' || val === '' || val === null) return;
+        const v = parseFloat(val);
+        const m = cr.max[i];
+        const p = pct(v, m);
+        if (p !== null && p < 60) {
+          issues.push({criteria:cr.name, field:cr.labels[i], scored:v, max:m, pct:p});
+        }
+      });
+    });
+
+    if (issues.length === 0) {
+      html += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <span style="background:rgba(63,185,80,0.15);color:var(--green);font-size:0.72rem;padding:2px 8px;border-radius:4px;font-weight:600">${SHORT[dept]}</span>
+          <strong style="font-size:0.88rem">${dept}</strong>
+        </div>
+        <div style="color:var(--green);font-size:0.82rem">✓ No fields below 60% threshold</div>
+      </div>`;
+    } else {
+      html += `<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
+          <span style="background:rgba(240,136,62,0.15);color:var(--accent);font-size:0.72rem;padding:2px 8px;border-radius:4px;font-weight:600">${SHORT[dept]}</span>
+          <strong style="font-size:0.88rem">${dept}</strong>
+          <span style="background:rgba(248,81,73,0.15);color:var(--red);font-size:0.72rem;padding:2px 8px;border-radius:4px;margin-left:auto">${issues.length} field${issues.length>1?'s':''} need improvement</span>
+        </div>
+        <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Criteria</th><th style="min-width:250px">Field</th>
+            <th>Scored</th><th>Max</th><th>%</th><th>Gap</th>
+          </tr></thead><tbody>
+          ${issues.map(iss => `
+            <tr>
+              <td style="color:var(--accent2);font-size:0.75rem;white-space:nowrap">${iss.criteria.split('–')[0].trim()}</td>
+              <td>${iss.field}</td>
+              <td class="score-cell ${scoreClass(iss.pct)}">${iss.scored}</td>
+              <td style="color:var(--muted)">${iss.max}</td>
+              <td class="score-cell ${scoreClass(iss.pct)}">${iss.pct}%</td>
+              <td style="color:var(--red)">+${(iss.max - iss.scored).toFixed(2)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table></div>
+      </div>`;
+    }
+  });
+  document.getElementById('improvement-content').innerHTML = html;
+}
+
+// ══════════════════════════════════════════════
+// TAB SWITCHING
+// ══════════════════════════════════════════════
+let rendered = {};
+function showTab(id) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-tabs button').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.target.classList.add('active');
+
+  if (!rendered[id]) {
+    rendered[id] = true;
+    if (id === 'heatmap') renderHeatmap();
+    else if (id === 'c1') renderCriteriaTable('c1-table', C1, C1_LABELS, C1_MAX, C1_TOTALS);
+    else if (id === 'c2') renderCriteriaTable('c2-table', C2, C2_LABELS, C2_MAX, C2_TOTALS);
+    else if (id === 'c3') renderCriteriaTable('c3-table', C3, C3_LABELS, C3_MAX, C3_TOTALS);
+    else if (id === 'c4') renderCriteriaTable('c4-table', C4, C4_LABELS, C4_MAX, C4_TOTALS);
+    else if (id === 'c5') renderCriteriaTable('c5-table', C5, C5_LABELS, C5_MAX, C5_TOTALS);
+    else if (id === 'c6') renderCriteriaTable('c6-table', C6, C6_LABELS, C6_MAX, C6_TOTALS);
+    else if (id === 'improvement') renderImprovement();
+  }
+}
+
+// ── INIT
+renderOverview();
+rendered['overview'] = true;
+</script>
+</body>
+</html>

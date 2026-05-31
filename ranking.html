@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>IQAC QAR Report 2024-25</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #ffffff;
+      color: #1a1a2e;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      background: linear-gradient(135deg, #1a237e 0%, #283593 60%, #3949ab 100%);
+      color: white;
+      padding: 18px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 5px solid #fdd835;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    .header-logo {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      background: white;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .header-center {
+      text-align: center;
+      flex: 1;
+      padding: 0 20px;
+    }
+
+    .header-center h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+      line-height: 1.3;
+    }
+
+    .header-center h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 4px;
+      color: #fdd835;
+      letter-spacing: 0.3px;
+    }
+
+    .header-center h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 6px;
+      color: #e8eaf6;
+      letter-spacing: 1px;
+    }
+
+    /* ── MAIN CONTENT ── */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 30px 28px 40px;
+    }
+
+    /* ── INTRO CARD ── */
+    .intro-card {
+      background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+      border-left: 6px solid #2e7d32;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    }
+
+    .intro-card p {
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: #1b5e20;
+      line-height: 1.7;
+    }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 36px 0 16px;
+    }
+
+    .section-title .bar {
+      width: 6px;
+      height: 38px;
+      border-radius: 4px;
+    }
+
+    .section-title h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .eng-bar   { background: linear-gradient(180deg, #1565c0, #42a5f5); }
+    .basic-bar { background: linear-gradient(180deg, #6a1b9a, #ab47bc); }
+    .module-bar{ background: linear-gradient(180deg, #e65100, #ffa726); }
+
+    .eng-title   { color: #1565c0; }
+    .basic-title { color: #6a1b9a; }
+    .module-title{ color: #e65100; }
+
+    /* ── TABLE WRAPPER ── */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      margin-bottom: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      min-width: 860px;
+    }
+
+    /* Engineering table */
+    .eng-table thead tr {
+      background: linear-gradient(90deg, #1565c0, #1976d2);
+      color: white;
+    }
+
+    /* Basic Science table */
+    .basic-table thead tr {
+      background: linear-gradient(90deg, #6a1b9a, #8e24aa);
+      color: white;
+    }
+
+    /* Module scores table */
+    .module-table thead tr {
+      background: linear-gradient(90deg, #e65100, #ef6c00);
+      color: white;
+    }
+
+    thead th {
+      padding: 13px 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-align: center;
+      letter-spacing: 0.3px;
+      border: 1px solid rgba(255,255,255,0.2);
+      white-space: nowrap;
+    }
+
+    thead th:nth-child(2) { text-align: left; }
+
+    tbody tr {
+      transition: background 0.2s;
+    }
+
+    tbody tr:nth-child(even) { background: #f8f9ff; }
+    tbody tr:nth-child(odd)  { background: #ffffff; }
+    tbody tr:hover { background: #e3f2fd; }
+
+    tbody td {
+      padding: 11px 10px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid #e0e0e0;
+      color: #1a1a2e;
+    }
+
+    tbody td:nth-child(2) {
+      text-align: left;
+      font-weight: 800;
+      padding-left: 14px;
+    }
+
+    /* Rank badge */
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 900;
+      font-size: 0.82rem;
+      color: white;
+    }
+
+    .rank-I    { background: linear-gradient(135deg, #f9a825, #f57f17); box-shadow: 0 2px 6px rgba(245,127,23,0.5); }
+    .rank-II   { background: linear-gradient(135deg, #90a4ae, #546e7a); box-shadow: 0 2px 6px rgba(84,110,122,0.4); }
+    .rank-III  { background: linear-gradient(135deg, #a1887f, #6d4c41); box-shadow: 0 2px 6px rgba(109,76,65,0.4); }
+    .rank-IV   { background: linear-gradient(135deg, #26c6da, #00838f); }
+    .rank-V    { background: linear-gradient(135deg, #66bb6a, #2e7d32); }
+    .rank-VI   { background: linear-gradient(135deg, #ab47bc, #6a1b9a); }
+    .rank-VII  { background: linear-gradient(135deg, #ef5350, #b71c1c); }
+
+    /* Score highlight */
+    .score-cell {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      color: #1b5e20 !important;
+      font-size: 0.95rem;
+      border-radius: 6px;
+    }
+
+    /* NA cell */
+    .na-cell {
+      color: #9e9e9e !important;
+      font-weight: 600 !important;
+      font-style: italic;
+    }
+
+    /* Module score color coding */
+    .score-high   { background: #c8e6c9; color: #1b5e20 !important; }
+    .score-mid    { background: #fff9c4; color: #f57f17 !important; }
+    .score-low    { background: #ffcdd2; color: #b71c1c !important; }
+
+    /* ── OBSERVATIONS ── */
+    .obs-section {
+      background: linear-gradient(135deg, #fff3e0, #fbe9e7);
+      border: 2px solid #ff8f00;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin: 36px 0 28px;
+      box-shadow: 0 3px 10px rgba(255,143,0,0.15);
+    }
+
+    .obs-section h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #e65100;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .obs-section h3::before {
+      content: '📋';
+      font-size: 1.1rem;
+    }
+
+    .obs-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .obs-section ul li {
+      padding: 8px 0 8px 28px;
+      position: relative;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #4e342e;
+      border-bottom: 1px dashed #ffcc80;
+      line-height: 1.6;
+    }
+
+    .obs-section ul li:last-child { border-bottom: none; }
+
+    .obs-section ul li::before {
+      content: '✦';
+      color: #ff8f00;
+      position: absolute;
+      left: 6px;
+      font-size: 0.85rem;
+      top: 9px;
+    }
+
+    /* ── RECOMMENDATIONS ── */
+    .rec-section {
+      background: linear-gradient(135deg, #e8eaf6, #ede7f6);
+      border: 2px solid #5c6bc0;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 36px;
+      box-shadow: 0 3px 10px rgba(92,107,192,0.15);
+    }
+
+    .rec-section h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #283593;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rec-section h3::before {
+      content: '💡';
+      font-size: 1.1rem;
+    }
+
+    .rec-section ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .rec-section ul li {
+      padding: 8px 0 8px 28px;
+      position: relative;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1a237e;
+      border-bottom: 1px dashed #c5cae9;
+      line-height: 1.6;
+    }
+
+    .rec-section ul li:last-child { border-bottom: none; }
+
+    .rec-section ul li::before {
+      content: '▶';
+      color: #5c6bc0;
+      position: absolute;
+      left: 6px;
+      font-size: 0.75rem;
+      top: 11px;
+    }
+
+    .highlight-stat {
+      display: inline-block;
+      background: linear-gradient(135deg, #fdd835, #f9a825);
+      color: #1a237e;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    /* ── SIGNATURE ── */
+    .signature-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding: 24px 30px;
+      background: linear-gradient(135deg, #f5f5f5, #eeeeee);
+      border-radius: 12px;
+      border: 2px solid #e0e0e0;
+    }
+
+    .sig-block {
+      text-align: center;
+    }
+
+    .sig-block .sig-line {
+      width: 200px;
+      border-bottom: 2.5px solid #1a237e;
+      margin: 0 auto 8px;
+      height: 36px;
+    }
+
+    .sig-block p {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #1a237e;
+    }
+
+    .sig-block span {
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #546e7a;
+      display: block;
+      margin-top: 3px;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: linear-gradient(90deg, #1a237e, #283593);
+      color: #c5cae9;
+      text-align: center;
+      padding: 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-top: 40px;
+    }
+
+    .footer strong { color: #fdd835; }
+
+    /* ── PRINT ── */
+    @media print {
+      body { background: white; }
+      .container { padding: 10px; }
+      .header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════ HEADER ══════════════ -->
+<header class="header">
+  <img src="logo/vvce.png" alt="VVCE Logo" class="header-logo" />
+  <div class="header-center">
+    <h1>Vidyavardhaka College of Engineering</h1>
+    <h2>Internal Quality Assurance Cell (IQAC)</h2>
+    <h3>QAR REPORT &nbsp;|&nbsp; ACADEMIC YEAR 2024–25</h3>
+  </div>
+  <img src="logo/iqac.jpg" alt="IQAC Logo" class="header-logo" />
+</header>
+
+<!-- ══════════════ MAIN ══════════════ -->
+<div class="container">
+
+  <!-- Intro -->
+  <div class="intro-card">
+    <p>
+      With reference to the above, <strong>IQAC expert teams</strong> visited all the departments to thoroughly
+      check <strong>QAR-I to VI</strong> for the academic year <strong>2024–25</strong>. As per the revised
+      guidelines, the departments were evaluated and ranked. Details are presented below.
+    </p>
+  </div>
+
+  <!-- ══ ENGINEERING RANK ══ -->
+  <div class="section-title">
+    <div class="bar eng-bar"></div>
+    <h2 class="eng-title">🏛️ Engineering Department Rankings</h2>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="eng-table">
+      <thead>
+        <tr>
+          <th>Sl. No</th>
+          <th>Department</th>
+          <th>QAR<br/>10%</th>
+          <th>Module I<br/>5%</th>
+          <th>Module II<br/>20%</th>
+          <th>Module III<br/>10%</th>
+          <th>Module IV<br/>25%</th>
+          <th>Module V<br/>15%</th>
+          <th>Module VI<br/>15%</th>
+          <th>Score<br/>100%</th>
+          <th>Rank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Civil Engineering</td>
+          <td>9.91</td><td>5.00</td><td>19.55</td><td>9.77</td>
+          <td>19.75</td><td>11.27</td><td>15.00</td>
+          <td class="score-cell">90.25</td>
+          <td><span class="rank-badge rank-I">I</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Mechanical Engineering</td>
+          <td>9.94</td><td>5.00</td><td>18.55</td><td>9.45</td>
+          <td>20.35</td><td>11.20</td><td>13.97</td>
+          <td class="score-cell">88.46</td>
+          <td><span class="rank-badge rank-II">II</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Computer Science and Engineering</td>
+          <td>9.89</td><td>4.50</td><td>17.74</td><td>9.92</td>
+          <td>18.45</td><td>11.70</td><td>13.80</td>
+          <td class="score-cell">86.00</td>
+          <td><span class="rank-badge rank-III">III</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Electrical and Electronics Engineering</td>
+          <td>9.96</td><td>5.00</td><td>16.77</td><td>9.89</td>
+          <td>16.58</td><td>11.36</td><td>14.92</td>
+          <td class="score-cell">84.48</td>
+          <td><span class="rank-badge rank-IV">IV</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Electronics and Communication Engineering</td>
+          <td>9.95</td><td>5.00</td><td>17.55</td><td>9.70</td>
+          <td>15.42</td><td>11.64</td><td>13.82</td>
+          <td class="score-cell">83.08</td>
+          <td><span class="rank-badge rank-V">V</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>Artificial Intelligence and Machine Learning (CSE)</td>
+          <td>9.86</td><td>5.00</td><td>17.31</td><td>9.54</td>
+          <td>13.25</td><td>11.90</td><td>14.81</td>
+          <td class="score-cell">81.67</td>
+          <td><span class="rank-badge rank-VI">VI</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>Information Science &amp; Engineering</td>
+          <td>9.90</td><td>5.00</td><td>17.34</td><td>9.90</td>
+          <td>14.55</td><td>11.23</td><td>13.63</td>
+          <td class="score-cell">81.55</td>
+          <td><span class="rank-badge rank-VII">VII</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ BASIC SCIENCE & MBA ══ -->
+  <div class="section-title">
+    <div class="bar basic-bar"></div>
+    <h2 class="basic-title">🔬 Basic Science &amp; MBA Department Rankings</h2>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="basic-table">
+      <thead>
+        <tr>
+          <th>Sl. No</th>
+          <th>Department</th>
+          <th>QAR<br/>10%</th>
+          <th>Module I<br/>5%</th>
+          <th>Module II<br/>20%</th>
+          <th>Module III<br/>10%</th>
+          <th>Module IV<br/>25%</th>
+          <th>Module V<br/>15%</th>
+          <th>Module VI<br/>15%</th>
+          <th>Score<br/>100%</th>
+          <th>Rank</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>Department of Physics</td>
+          <td>9.74</td><td>15.00</td><td>13.09</td><td>8.657</td>
+          <td>15.245</td><td class="na-cell">NA</td><td>15.00</td>
+          <td class="score-cell">90.27</td>
+          <td><span class="rank-badge rank-I">I</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Master of Business Administration</td>
+          <td>9.83</td><td>15.00</td><td>17.60</td><td>8.333</td>
+          <td>12.4925</td><td>10.7895</td><td>13.455</td>
+          <td class="score-cell">87.50</td>
+          <td><span class="rank-badge rank-II">II</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Department of Chemistry</td>
+          <td>9.83</td><td>6.00</td><td>1.134</td><td>9.063</td>
+          <td>14.4975</td><td class="na-cell">NA</td><td>13.452</td>
+          <td class="score-cell">63.50</td>
+          <td><span class="rank-badge rank-III">III</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Department of Mathematics</td>
+          <td>9.85</td><td>7.50</td><td>3.928</td><td>9.238</td>
+          <td>6.665</td><td class="na-cell">NA</td><td>12.0975</td>
+          <td class="score-cell">57.97</td>
+          <td><span class="rank-badge rank-IV">IV</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══ MODULE-WISE SCORES ══ -->
+  <div class="section-title">
+    <div class="bar module-bar"></div>
+    <h2 class="module-title">📊 Module-wise Raw Scores (All Departments)</h2>
+  </div>
+
+  <div class="table-wrapper">
+    <table class="module-table">
+      <thead>
+        <tr>
+          <th>Sl. No</th>
+          <th>Department</th>
+          <th>QAR<br/>10%</th>
+          <th>Module I<br/>100%</th>
+          <th>Module II<br/>100%</th>
+          <th>Module III<br/>100%</th>
+          <th>Module IV<br/>100%</th>
+          <th>Module V<br/>100%</th>
+          <th>Module VI<br/>100%</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td><td>Computer Science and Engineering</td>
+          <td>9.89</td>
+          <td class="score-high">90</td>
+          <td class="score-high">88.70</td>
+          <td class="score-high">99.15</td>
+          <td class="score-mid">73.81</td>
+          <td class="score-mid">78.02</td>
+          <td class="score-high">91.99</td>
+        </tr>
+        <tr>
+          <td>2</td><td>Information Science &amp; Engineering</td>
+          <td>9.90</td>
+          <td class="score-high">100</td>
+          <td class="score-high">86.69</td>
+          <td class="score-high">99.03</td>
+          <td class="score-low">58.20</td>
+          <td class="score-mid">74.84</td>
+          <td class="score-high">90.87</td>
+        </tr>
+        <tr>
+          <td>3</td><td>Civil Engineering</td>
+          <td>9.91</td>
+          <td class="score-high">100</td>
+          <td class="score-high">97.75</td>
+          <td class="score-high">97.73</td>
+          <td class="score-mid">79.01</td>
+          <td class="score-mid">75.13</td>
+          <td class="score-high">100</td>
+        </tr>
+        <tr>
+          <td>4</td><td>Electrical and Electronics Engineering</td>
+          <td>9.96</td>
+          <td class="score-high">100</td>
+          <td class="score-high">83.85</td>
+          <td class="score-high">98.90</td>
+          <td class="score-mid">66.31</td>
+          <td class="score-mid">75.75</td>
+          <td class="score-high">99.44</td>
+        </tr>
+        <tr>
+          <td>5</td><td>Electronics and Communication Engineering</td>
+          <td>9.95</td>
+          <td class="score-high">100</td>
+          <td class="score-high">87.75</td>
+          <td class="score-high">96.99</td>
+          <td class="score-low">61.67</td>
+          <td class="score-mid">77.63</td>
+          <td class="score-high">92.10</td>
+        </tr>
+        <tr>
+          <td>6</td><td>Mechanical Engineering</td>
+          <td>9.94</td>
+          <td class="score-high">100</td>
+          <td class="score-high">92.76</td>
+          <td class="score-high">94.55</td>
+          <td class="score-high">81.39</td>
+          <td class="score-mid">74.65</td>
+          <td class="score-high">93.13</td>
+        </tr>
+        <tr>
+          <td>7</td><td>Artificial Intelligence and Machine Learning (CSE)</td>
+          <td>9.86</td>
+          <td class="score-high">100</td>
+          <td class="score-high">86.54</td>
+          <td class="score-high">95.42</td>
+          <td class="score-low">52.99</td>
+          <td class="score-mid">79.36</td>
+          <td class="score-high">98.71</td>
+        </tr>
+        <tr>
+          <td>8</td><td>Master of Business Administration</td>
+          <td>9.83</td>
+          <td class="score-high">100</td>
+          <td class="score-high">88.00</td>
+          <td class="score-high">83.33</td>
+          <td class="score-low">49.97</td>
+          <td class="score-mid">71.93</td>
+          <td class="score-high">89.70</td>
+        </tr>
+        <tr>
+          <td>9</td><td>Department of Physics</td>
+          <td>9.74</td>
+          <td class="score-high">100</td>
+          <td class="score-mid">65.45</td>
+          <td class="score-high">86.57</td>
+          <td class="score-low">60.98</td>
+          <td class="na-cell">NA</td>
+          <td class="score-high">100</td>
+        </tr>
+        <tr>
+          <td>10</td><td>Department of Chemistry</td>
+          <td>9.83</td>
+          <td class="score-low">40</td>
+          <td class="score-low">5.67</td>
+          <td class="score-high">90.63</td>
+          <td class="score-low">57.99</td>
+          <td class="na-cell">NA</td>
+          <td class="score-high">89.68</td>
+        </tr>
+        <tr>
+          <td>11</td><td>Department of Mathematics</td>
+          <td>9.85</td>
+          <td class="score-low">50</td>
+          <td class="score-low">19.64</td>
+          <td class="score-high">92.38</td>
+          <td class="score-low">26.66</td>
+          <td class="na-cell">NA</td>
+          <td class="score-mid">80.65</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Color Legend -->
+  <div style="display:flex; gap:18px; margin:14px 0 32px; flex-wrap:wrap; align-items:center;">
+    <span style="font-weight:800; font-size:0.85rem; color:#546e7a;">Score Legend:</span>
+    <span style="background:#c8e6c9; color:#1b5e20; padding:4px 14px; border-radius:20px; font-weight:800; font-size:0.82rem;">
+      ● High ≥ 75%
+    </span>
+    <span style="background:#fff9c4; color:#f57f17; padding:4px 14px; border-radius:20px; font-weight:800; font-size:0.82rem;">
+      ● Medium 60–74%
+    </span>
+    <span style="background:#ffcdd2; color:#b71c1c; padding:4px 14px; border-radius:20px; font-weight:800; font-size:0.82rem;">
+      ● Low &lt; 60%
+    </span>
+  </div>
+
+  <!-- ══ OBSERVATIONS ══ -->
+  <div class="obs-section">
+    <h3>Observations</h3>
+    <ul>
+      <li>
+        There is a <strong>considerable improvement</strong> in the marks scored by all the departments
+        in <strong>QAR I–VI</strong> compared to the previous academic year.
+      </li>
+    </ul>
+  </div>
+
+  <!-- ══ RECOMMENDATIONS ══ -->
+  <div class="rec-section">
+    <h3>Recommendations</h3>
+    <ul>
+      <li>
+        All the departments shall concentrate on scoring more in
+        <strong>Research and Development activities</strong>.
+      </li>
+      <li>
+        <strong>Module-I</strong> achieves the highest aggregate rating institutionally,
+        averaging <span class="highlight-stat">84.5%</span>.
+      </li>
+      <li>
+        <strong>HODs</strong> must take initiative and actively involve in fulfilling the criteria
+        set by <strong>IQAC</strong>.
+      </li>
+    </ul>
+  </div>
+
+  <!-- ══ SIGNATURES ══ -->
+  <div class="signature-row">
+    <div class="sig-block">
+      
+      <p>Dr. Divya C D</p>
+      <span>IQAC Coordinator</span>
+    </div>
+    <div class="sig-block">
+      
+      <p>Dr. B. Sadashivegowda</p>
+      <span>IQAC – Chairperson</span>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer class="footer">
+  <strong>Vidyavardhaka College of Engineering</strong> &nbsp;|&nbsp;
+  Internal Quality Assurance Cell (IQAC) &nbsp;|&nbsp;
+  QAR Report – Academic Year <strong>2024–25</strong>
+  <strong>AK:1.0</strong>
+</footer>
+
+</body>
+</html>
